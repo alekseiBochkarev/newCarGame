@@ -1,0 +1,487 @@
+fileFormatVersion: 2
+guid: 01147917dc9af5b45ab9d97a8293b649
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3024178541139448877
+    second: driverV2_0
+  - first:
+      213: 4783666690368785878
+    second: driverV2_1
+  - first:
+      213: 1711428533897423530
+    second: driverV2_2
+  - first:
+      213: 5577971274528576814
+    second: driverV2_3
+  - first:
+      213: -2433386870874151903
+    second: driverV2_4
+  - first:
+      213: -8721941716504743203
+    second: driverV2_5
+  - first:
+      213: 3929709259910477311
+    second: driverV2_6
+  - first:
+      213: -7408587906642218358
+    second: driverV2_7
+  - first:
+      213: 3081770496493029985
+    second: driverV2_8
+  - first:
+      213: 2757297496230945476
+    second: driverV2_9
+  - first:
+      213: -2574660067695294268
+    second: driverV2_10
+  - first:
+      213: 4745467642313986355
+    second: driverV2_11
+  - first:
+      213: -741094779547073661
+    second: driverV2_12
+  - first:
+      213: 8122769086870275697
+    second: driverV2_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: driverV2_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 457
+        width: 93
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5706724, y: 0.9053528}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679ab9db4cbe4344392e697aac181de4
+      internalID: -3024178541139448877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 537
+        width: 102
+        height: 134
+      alignment: 9
+      pivot: {x: 0.25836375, y: 0.16892254}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbe28340c5389754883b8b94783dc814
+      internalID: 4783666690368785878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_2
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 517
+        width: 44
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8688654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b45b439f7464c3447876c3c1ca9c5e17
+      internalID: 1711428533897423530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_3
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 398
+        width: 133
+        height: 275
+      alignment: 9
+      pivot: {x: 0.4164514, y: 0.84}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc8575d1740052c4aa30f807d7c33805
+      internalID: 5577971274528576814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 282
+        width: 85
+        height: 149
+      alignment: 9
+      pivot: {x: 0.5000003, y: 0.79774773}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64f5711055eb9d449975b9cb0d040a1e
+      internalID: -2433386870874151903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 173
+        width: 137
+        height: 335
+      alignment: 9
+      pivot: {x: 0.571962, y: 0.27928168}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba85c75cc5036644ab43a832c7f021e9
+      internalID: -8721941716504743203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 83
+        width: 108
+        height: 263
+      alignment: 9
+      pivot: {x: 0.7500418, y: 0.9171012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8696982d702064bb2191cb66496ac9
+      internalID: 3929709259910477311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_7
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 130
+        width: 63
+        height: 137
+      alignment: 9
+      pivot: {x: 0.31743094, y: 0.8718021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee000703cf0a9647898540021230753
+      internalID: -7408587906642218358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_8
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 4
+        width: 63
+        height: 108
+      alignment: 9
+      pivot: {x: 0.21340828, y: 0.8499251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e75d326a28f2b48a88db3af7e6b4ab
+      internalID: 3081770496493029985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_9
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 24
+        width: 120
+        height: 77
+      alignment: 9
+      pivot: {x: 0.23983891, y: 0.79875016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df80b4aaeab97064c99822e943164f4e
+      internalID: 2757297496230945476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_10
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 1
+        width: 121
+        height: 71
+      alignment: 9
+      pivot: {x: 0.20125031, y: 0.77771086}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b17bc226b83d344a339f0491ebc51d
+      internalID: -2574660067695294268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: driverV2_11
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 69
+        width: 68
+        height: 89
+      alignment: 9
+      pivot: {x: 0.39699396, y: 0.85773355}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0c6b6a05f6004b42a0a993110a3a1d7
+      internalID: 4745467642313986355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      driverV2_0: -3024178541139448877
+      driverV2_1: 4783666690368785878
+      driverV2_10: -2574660067695294268
+      driverV2_11: 4745467642313986355
+      driverV2_2: 1711428533897423530
+      driverV2_3: 5577971274528576814
+      driverV2_4: -2433386870874151903
+      driverV2_5: -8721941716504743203
+      driverV2_6: 3929709259910477311
+      driverV2_7: -7408587906642218358
+      driverV2_8: 3081770496493029985
+      driverV2_9: 2757297496230945476
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

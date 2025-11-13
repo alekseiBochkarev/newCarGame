@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: 65ac76b5470ca664fb4ff04ed4fd4f33
+timeCreated: 1496993504
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Astakhov Skin
+  fontNames:
+  - Astakhov Skin
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
