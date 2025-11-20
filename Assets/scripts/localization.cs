@@ -9,8 +9,6 @@ public class localization : MonoBehaviour
     public GameObject btnRus;
     public GameObject btnEng;
 
-    public GameObject LogoRus;
-    public GameObject LogoEng;
 
     #region MenuFon
     [Header("МЕНЮ ФОН")]
@@ -388,8 +386,6 @@ public class localization : MonoBehaviour
     {
         if(Main.Language == 1)
         {
-            LogoRus.SetActive(true);
-            LogoEng.SetActive(false);
             #region Job
             StolicaTx.text = "СТОЛИЦА";
             BlizkiyTx.text = "БЛИЗКИЙ";
@@ -681,16 +677,7 @@ public class localization : MonoBehaviour
             NMAvtosalon.text = "НЕДОСТАТОЧНО ДЕНЕГ";
             #endregion
             #region AZS
-            azsRUS.SetActive(true);
-            AZSeng.SetActive(false);
-            ImgMetRus.SetActive(true);
-            ImgMetEng.SetActive(false);
-            ImgBenRus.SetActive(true);
-            ImgBenEng.SetActive(false);
-            ImgGazRus.SetActive(true);
-            ImgGazEng.SetActive(false);
-            ImgDtRus.SetActive(true);
-            ImgDtEng.SetActive(false);
+  
             btnMetanTx.text = "ЗАПРАВИТЬ";
             btnBenzinTx.text = "ЗАПРАВИТЬ";
             btnGazTx.text = "ЗАПРАВИТЬ";
@@ -725,8 +712,6 @@ public class localization : MonoBehaviour
         }
         else
         {
-            LogoRus.SetActive(false);
-            LogoEng.SetActive(true);
             #region Job
             StolicaTx.text = "STOLITSA";
             BlizkiyTx.text = "BLIZKIY";
@@ -1018,20 +1003,11 @@ public class localization : MonoBehaviour
             NMAvtosalon.text = "NOT MONEY";
             #endregion
             #region AZS
-            azsRUS.SetActive(false);
-            AZSeng.SetActive(true);
-            ImgMetRus.SetActive(false);
-            ImgMetEng.SetActive(true);
-            ImgBenRus.SetActive(false);
-            ImgBenEng.SetActive(true);
-            ImgGazRus.SetActive(false);
-            ImgGazEng.SetActive(true);
-            ImgDtRus.SetActive(false);
-            ImgDtEng.SetActive(true);
-            btnMetanTx.text = "Refuel";
-            btnBenzinTx.text = "Refuel";
-            btnGazTx.text = "Refuel";
-            btnDtTx.text = "Refuel";
+            
+            btnMetanTx.text = "REFUEL";
+            btnBenzinTx.text = "REFUEL";
+            btnGazTx.text = "REFUEL";
+            btnDtTx.text = "REFUEL";
             #endregion
             #region DRIVER'S LICENSE            
             Bbuy.text = "OPEN FOR 5000R";

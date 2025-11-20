@@ -28,9 +28,32 @@ public class Azsscript : MonoBehaviour {
 	public Text litritext;
 	public Text dengitext;
 
-	
+	public GameObject pnlCafe;
+	public GameObject insideAZS;
 
-	public void SetNewParams () {
+
+
+    public void OpenPnlCafe()
+	{
+		pnlCafe.SetActive(true);
+	}
+
+    public void ClosePnlCafe()
+    {
+        pnlCafe.SetActive(false);
+    }
+
+    public void OpenInsideAZS()
+    {
+        insideAZS.SetActive(true);
+    }
+
+    public void CloseInsideAZS()
+    {
+        insideAZS.SetActive(false);
+    }
+
+    public void SetNewParams () {
 		switch (Main.CarNumber) {
 		case 1:
 		case 8:
@@ -873,13 +896,15 @@ public class Azsscript : MonoBehaviour {
 		}
 		fuelstrelka.transform.rotation = Quaternion.Lerp (transform.rotation, Quaternion.Euler (0, 0, (fuel/maxfuel * (-102))), 5);
 		SetNewParams ();
-		litritext.text = litri.ToString () + "L";
-		dengitext.text = dengi.ToString () + "R";
+		litritext.text = litri.ToString () + " L";
+		dengitext.text = dengi.ToString () + " R";
 		}
 
-	public void CloseAZS () {
+	public void CloseTerminal () 
+	{
 		litri = 0;
 		dengi = 0;
+		insideAZS.SetActive (true);
 	}
 
 

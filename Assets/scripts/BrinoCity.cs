@@ -11,18 +11,6 @@ public class BrinoCity : MonoBehaviour
 	public AudioSource musicFon;
 	public GameObject btnMusicOn;
 	[Header("города")]
-	public GameObject STOLICA;
-	public GameObject BLIZKIY;
-	public GameObject OZERNIY;
-	public GameObject LESNOY;
-	public GameObject GORNIY;
-	public GameObject DALYNIY;
-	public GameObject SEVERNIY;
-	public GameObject PUSTOSH;
-	public GameObject BOLOTA;
-	public GameObject PRIBREGHNIY;
-	public GameObject BRONTO;
-	public GameObject TAYGA;
 
 	[Header("изображения стартового города")]
 	public GameObject STOLICAStart;
@@ -107,46 +95,7 @@ public class BrinoCity : MonoBehaviour
 	public void CloseGarag() {		
 		click.Play();
 		Main.CargoCondition = 1;
-		Menu.SetActive(true);
-		switch (nameCity)
-		{
-			case "STOLICA":
-				STOLICA.SetActive(true);
-				break;
-			case "BLIZKIY":
-				BLIZKIY.SetActive(true);
-				break;
-			case "OZERNIY":
-				OZERNIY.SetActive(true);
-				break;
-			case "LESNOY":
-				LESNOY.SetActive(true);
-				break;
-			case "GORNIY":
-				GORNIY.SetActive(true);
-				break;
-			case "DALYNIY":
-				DALYNIY.SetActive(true);
-				break;
-			case "SEVERNIY":
-				SEVERNIY.SetActive(true);
-				break;
-			case "PUSTOSH":
-				PUSTOSH.SetActive(true);
-				break;
-			case "BOLOTA":
-				BOLOTA.SetActive(true);
-				break;
-			case "PRIBREGHNIY":
-				PRIBREGHNIY.SetActive(true);
-				break;
-			case "BRONTO":
-				BRONTO.SetActive(true);
-				break;
-			case "TAYGA":
-				TAYGA.SetActive(true);
-				break;
-		}
+		Menu.SetActive(true);		
 		Garag.SetActive (false);
 	}
 	public void CloseAvtoshk () {
@@ -213,18 +162,6 @@ public class BrinoCity : MonoBehaviour
 		click.Play();
 		Garag.SetActive (true);
 		Menu.SetActive(false);
-		STOLICA.SetActive(false);
-		BLIZKIY.SetActive(false);
-		OZERNIY.SetActive(false);
-		LESNOY.SetActive(false);
-		GORNIY.SetActive(false);
-		DALYNIY.SetActive(false);
-		SEVERNIY.SetActive(false);
-		PUSTOSH.SetActive(false);
-		BOLOTA.SetActive(false);
-		PRIBREGHNIY.SetActive(false);
-		BRONTO.SetActive(false);
-		TAYGA.SetActive(false);
 		carnumber = Main.CarNumber;
 		Main.CargoCondition = 0;
 	}
@@ -253,44 +190,7 @@ public class BrinoCity : MonoBehaviour
 	void Start () {
 		carnumber = Main.CarNumber;
 		if (nameCity == "brino") { Main.NameCity = "STOLICA"; }
-		switch (nameCity) {
-		case "STOLICA":
-				STOLICA.SetActive (true);
-			break;
-		case "BLIZKIY":
-				BLIZKIY.SetActive(true);
-				break;
-		case "OZERNIY":
-				OZERNIY.SetActive(true);
-				break;
-		case "LESNOY":
-				LESNOY.SetActive(true);
-				break;
-		case "GORNIY":
-				GORNIY.SetActive(true);
-				break;
-		case "DALYNIY":
-				DALYNIY.SetActive(true);
-				break;
-		case "SEVERNIY":
-				SEVERNIY.SetActive(true);
-				break;
-		case "PUSTOSH":
-				PUSTOSH.SetActive(true);
-				break;
-		case "BOLOTA":
-				BOLOTA.SetActive(true);
-				break;
-		case "PRIBREGHNIY":
-				PRIBREGHNIY.SetActive(true);
-				break;
-		case "BRONTO":
-				BRONTO.SetActive(true);
-				break;
-			case "TAYGA":
-				TAYGA.SetActive(true);
-				break;
-		}
+		
 		if (Main.Music == 0)
 		{
 			musicFon.Play();
@@ -298,7 +198,7 @@ public class BrinoCity : MonoBehaviour
 		}
 		else
 		{
-			musicFon.Stop();
+			musicFon.Pause();
 			btnMusicOn.SetActive(false);
 		}
 
@@ -308,7 +208,7 @@ public class BrinoCity : MonoBehaviour
 	void Update () {		
 		if (Input.GetKeyUp(KeyCode.Escape)) { ExitPanel.SetActive(true); }
 		money = Main.Money;
-		moneytext.text = money.ToString ();
+		moneytext.text = "R " + money;
 		XPBankKAS = Main.BankXpKas;
 		XPBankKAStxt.text = XPBankKAS.ToString();
 	}
