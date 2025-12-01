@@ -24,13 +24,7 @@ public class Dvigateli : MonoBehaviour {
 	private static string toplivozac3205 = "B";
 	private static string toplivoliaz = "B";
 	private static string toplivoikarus = "D";
-
-	//cheni na toplivo
-	private static float pricetoplivoM = 16f;
-	private static float pricetoplivoB = 40f;
-	private static float pricetoplivoG = 23f;
-	private static float pricetoplivoD = 45f;
-
+	
 	//антирадар
 	private static int antiradar;
 
@@ -113,27 +107,7 @@ public class Dvigateli : MonoBehaviour {
 	private static int kolliaz;
 	private static int kolikarus;
 
-	//razmer toplivnogo baka
-	private static float maxfuelAMOF15 = 70f;
-	private static float maxfuelIzh = 70f;
-	private static float maxfuelUaz = 60f;
-	private static float maxfuelUazcomandos = 100f;
-	private static float maxfuelGazel = 100f;
-	private static float maxfuelGaz53 = 120f;
-	private static float maxfuelZil = 150f;
-	private static float maxfuelZilb1 = 150f;
-	private static float maxfuelVIS500 = 350f;
-	private static float maxfuelVIS516 = 400f;
-	private static float maxfuelVIS504 = 500f;
-	private static float maxfuelVIS515 = 1000f;
-	private static float maxfuelclick = 8f;
-	private static float maxfuelclimber452 = 55f;
-	private static float maxfuelHarker322 = 70f;
-	private static float maxfuelzac3201 = 210f;
-	private static float maxfuelKzac685 = 105f;
-	private static float maxfuelzac3205 = 150f;
-	private static float maxfuelliaz = 300f;
-	private static float maxfuelikarus = 300f;
+	
 
 	void Awake () {
 		//антирадар
@@ -429,71 +403,7 @@ public class Dvigateli : MonoBehaviour {
 		if (PlayerPrefs.HasKey("kolikarus")) {
 			kolikarus = PlayerPrefs.GetInt("kolikarus");
 		}
-
-
-		//topivnie baki
-		if (PlayerPrefs.HasKey("maxfuelAMOF15"))
-		{
-			maxfuelAMOF15 = PlayerPrefs.GetFloat("maxfuelAMOF15");
-		}
-		if (PlayerPrefs.HasKey("maxfuelIzh")) {
-			maxfuelIzh = PlayerPrefs.GetFloat("maxfuelIzh");
-		}
-		if (PlayerPrefs.HasKey("maxfuelUaz")) {
-			maxfuelUaz = PlayerPrefs.GetFloat("maxfuelUaz");
-		}
-		if (PlayerPrefs.HasKey("maxfuelUazcomandos")) {
-			maxfuelUazcomandos = PlayerPrefs.GetFloat("maxfuelUazcomandos");
-		}
-		if (PlayerPrefs.HasKey("maxfuelGazel")) {
-			maxfuelGazel = PlayerPrefs.GetFloat("maxfuelGazel");
-		}
-		if (PlayerPrefs.HasKey("maxfuelGaz53")) {
-			maxfuelGaz53 = PlayerPrefs.GetFloat("maxfuelGaz53");
-		}
-		if (PlayerPrefs.HasKey("maxfuelZil")) {
-			maxfuelZil = PlayerPrefs.GetFloat("maxfuelZil");
-		}
-		if (PlayerPrefs.HasKey("maxfuelZilb1")) {
-			maxfuelZilb1 = PlayerPrefs.GetFloat("maxfuelZilb1");
-		}
-		if (PlayerPrefs.HasKey("maxfuelVIS500")) {
-			maxfuelVIS500 = PlayerPrefs.GetFloat("maxfuelVIS500");
-		}
-		if (PlayerPrefs.HasKey("maxfuelVIS516")) {
-			maxfuelVIS516 = PlayerPrefs.GetFloat("maxfuelVIS516");
-		}
-		if (PlayerPrefs.HasKey("maxfuelVIS504")) {
-			maxfuelVIS504 = PlayerPrefs.GetFloat("maxfuelVIS504");
-		}
-		if (PlayerPrefs.HasKey("maxfuelVIS515")) {
-			maxfuelVIS515 = PlayerPrefs.GetFloat("maxfuelVIS515");
-		}
-		if (PlayerPrefs.HasKey("maxfuelclick"))
-		{
-			maxfuelclick = PlayerPrefs.GetFloat("maxfuelclick");
-		}
-		if (PlayerPrefs.HasKey("maxfuelclimber452")) {
-			maxfuelclimber452 = PlayerPrefs.GetFloat("maxfuelclimber452");
-		}
-		if (PlayerPrefs.HasKey("maxfuelHarker322")) {
-			maxfuelHarker322 = PlayerPrefs.GetFloat("maxfuelHarker322");
-		}
-		if (PlayerPrefs.HasKey("maxfuelzac3201")) {
-			maxfuelzac3201 = PlayerPrefs.GetFloat("maxfuelzac3201");
-		}
-		if (PlayerPrefs.HasKey("maxfuelKzac685")) {
-			maxfuelKzac685 = PlayerPrefs.GetFloat("maxfuelKzac685");
-		}
-		if (PlayerPrefs.HasKey("maxfuelzac3205")) {
-			maxfuelzac3205 = PlayerPrefs.GetFloat("maxfuelzac3205");
-		}
-		if (PlayerPrefs.HasKey("maxfuelliaz")) {
-			maxfuelliaz = PlayerPrefs.GetFloat("maxfuelliaz");
-		}
-		if (PlayerPrefs.HasKey("maxfuelikarus")) {
-			maxfuelikarus = PlayerPrefs.GetFloat("maxfuelikarus");
-		}
+		
 	}
 	//антирадар
 	public static int Antiradar  {
@@ -712,32 +622,7 @@ public class Dvigateli : MonoBehaviour {
 			PlayerPrefs.SetString ("toplivoikarus", toplivoikarus);
 		}
 	}
-
-
-	//cheni toplivo
-	public static float PricetoplivoM {
-		get {
-			return pricetoplivoM;
-		}
-	}
-	public static float PricetoplivoB {
-		get {
-			return pricetoplivoB;
-		}
-	}
-	public static float PricetoplivoG {
-		get {
-			return pricetoplivoG;
-		}
-	}
-	public static float PricetoplivoD {
-		get {
-			return pricetoplivoD;
-		}
-	}
-
-
-
+	
 	//dvigateli
 	public static int DvigAMOF15
 	{
@@ -1466,202 +1351,7 @@ public class Dvigateli : MonoBehaviour {
 			PlayerPrefs.SetInt ("resVIS515", resVIS515);
 		}
 	}
-
-
-	//toplivnie baki
-	public static float MaxfuelAMOF15
-	{
-		get
-		{
-			return maxfuelAMOF15;
-		}
-		set
-		{
-			maxfuelAMOF15 = value;
-			PlayerPrefs.SetFloat("maxfuelAMOF15", maxfuelAMOF15);
-		}
-	}
-	public static float MaxfuelIzh {
-		get {
-			return maxfuelIzh;
-		}
-		set {
-			maxfuelIzh = value;
-			PlayerPrefs.SetFloat ("maxfuelIzh", maxfuelIzh);
-		}
-	}
-	public static float MaxfuelUaz {
-		get {
-			return maxfuelUaz;
-		}
-		set {
-			maxfuelUaz = value;
-			PlayerPrefs.SetFloat ("maxfuelUaz", maxfuelUaz);
-		}
-	}
-	public static float MaxfuelUazcomandos {
-		get {
-			return maxfuelUazcomandos;
-		}
-		set {
-			maxfuelUazcomandos = value;
-			PlayerPrefs.SetFloat ("maxfuelUazcomandos", maxfuelUazcomandos);
-		}
-	}
-	public static float MaxfuelGazel {
-		get {
-			return maxfuelGazel;
-		}
-		set {
-			maxfuelGazel = value;
-			PlayerPrefs.SetFloat ("maxfuelGazel", maxfuelGazel);
-		}
-	}
-	public static float MaxfuelGaz53 {
-		get {
-			return maxfuelGaz53;
-		}
-		set {
-			maxfuelGaz53 = value;
-			PlayerPrefs.SetFloat ("maxfuelGaz53", maxfuelGaz53);
-		}
-	}
-	public static float MaxfuelZil {
-		get {
-			return maxfuelZil;
-		}
-		set {
-			maxfuelZil = value;
-			PlayerPrefs.SetFloat ("maxfuelZil", maxfuelZil);
-		}
-	}
-	public static float MaxfuelZilb1 {
-		get {
-			return maxfuelZilb1;
-		}
-		set {
-			maxfuelZilb1 = value;
-			PlayerPrefs.SetFloat ("maxfuelZilb1", maxfuelZilb1);
-		}
-	}
-	public static float MaxfuelVIS500 {
-		get {
-			return maxfuelVIS500;
-		}
-		set {
-			maxfuelVIS500 = value;
-			PlayerPrefs.SetFloat ("maxfuelVIS500", maxfuelVIS500);
-		}
-	}
-	public static float MaxfuelVIS516 {
-		get {
-			return maxfuelVIS516;
-		}
-		set {
-			maxfuelVIS516 = value;
-			PlayerPrefs.SetFloat ("maxfuelVIS516", maxfuelVIS516);
-		}
-	}
-	public static float MaxfuelVIS504 {
-		get {
-			return maxfuelVIS504;
-		}
-		set {
-			maxfuelVIS500 = value;
-			PlayerPrefs.SetFloat ("maxfuelVIS504", maxfuelVIS504);
-		}
-	}
-	public static float MaxfuelVIS515 {
-		get {
-			return maxfuelVIS515;
-		}
-		set {
-			maxfuelVIS515 = value;
-			PlayerPrefs.SetFloat ("maxfuelVIS515", maxfuelVIS515);
-		}
-	}
-
-	public static float Maxfuelclick
-	{
-		get
-		{
-			return maxfuelclick;
-		}
-		set
-		{
-			maxfuelclick = value;
-			PlayerPrefs.SetFloat("maxfuelclick", maxfuelclick);
-		}
-	}
-
-	//avtobusi
-	public static float Maxfuelclimber452 {
-		get {
-			return maxfuelclimber452;
-		}
-		set {
-			maxfuelclimber452 = value;
-			PlayerPrefs.SetFloat ("maxfuelclimber452", maxfuelclimber452);
-		}
-	}
-	public static float MaxfuelHarker322 {
-		get {
-			return maxfuelHarker322;
-		}
-		set {
-			maxfuelHarker322 = value;
-			PlayerPrefs.SetFloat ("maxfuelHarker322", maxfuelHarker322);
-		}
-	}
-	public static float Maxfuelzac3201 {
-		get {
-			return maxfuelzac3201;
-		}
-		set {
-			maxfuelzac3201 = value;
-			PlayerPrefs.SetFloat ("maxfuelzac3201", maxfuelzac3201);
-		}
-	}
-	public static float MaxfuelKzac685 {
-		get {
-			return maxfuelKzac685;
-		}
-		set {
-			maxfuelKzac685 = value;
-			PlayerPrefs.SetFloat ("maxfuelKzac685", maxfuelKzac685);
-		}
-	}
-	public static float Maxfuelzac3205 {
-		get {
-			return maxfuelzac3205;
-		}
-		set {
-			maxfuelzac3205 = value;
-			PlayerPrefs.SetFloat ("maxfuelzac3205", maxfuelzac3205);
-		}
-	}
-	public static float Maxfuelliaz {
-		get {
-			return maxfuelliaz;
-		}
-		set {
-			maxfuelliaz = value;
-			PlayerPrefs.SetFloat ("maxfuelliaz", maxfuelliaz);
-		}
-	}
-	public static float Maxfuelikarus {
-		get {
-			return maxfuelikarus;
-		}
-		set {
-			maxfuelikarus = value;
-			PlayerPrefs.SetFloat ("maxfuelikarus", maxfuelikarus);
-		}
-	}
-
-
-
-
+	
 	void Start () {
 		
 	}
