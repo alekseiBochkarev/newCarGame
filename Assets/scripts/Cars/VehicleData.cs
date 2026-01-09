@@ -12,49 +12,17 @@ namespace Cars
     }
     
     
-    [CreateAssetMenu(fileName = "NewVehicleData", menuName = "Vehicles/Vehicle Data")]
+    [CreateAssetMenu(menuName = "Vehicles/VehicleData")]
     public class VehicleData : ScriptableObject
     {
+        public string id;
+        public string displayName;
         public GameObject vehiclePrefab;
-        
-        [FormerlySerializedAs("ID")] public string id;
-        [FormerlySerializedAs("DisplayName")] public string displayName;
-        [FormerlySerializedAs("Kilometers")] public float kilometers;
-        [FormerlySerializedAs("Fuel")] public float fuel;
-        [FormerlySerializedAs("MaxFuel")] public float maxFuel;
-        [FormerlySerializedAs("Damage")] public float damage;
-
-        [FormerlySerializedAs("CarryingCapacity")]
-        public float carryingCapacity;
-
-        [FormerlySerializedAs("MaxSpeed")] public float maxSpeed;
-        [FormerlySerializedAs("MaxBackSpeed")] public float maxBackSpeed;
-        [FormerlySerializedAs("Acceleration")] public float acceleration;
-
-        [FormerlySerializedAs("Deacceleration")]
+        public int price;
+        public float maxBackSpeed;
         public float deacceleration;
+        public FuelType defaultFuelType;
 
-        [FormerlySerializedAs("BrakeForce")] public float brakeForce;
-        [FormerlySerializedAs("MotorResMax")] public float motorResMax;
-
-        [FormerlySerializedAs("MotorResCurrent")]
-        public float motorResCurrent;
-
-        [FormerlySerializedAs("PadsResMax")] public float padsResMax; //колодки
-
-        [FormerlySerializedAs("PadsResCurrent")]
-        public float padsResCurrent;
-
-        [FormerlySerializedAs("MaxAcceleration")]
-        public float maxAcceleration;
-
-        [FormerlySerializedAs("MaxBrakeForce")]
-        public float maxBrakeForce;
-
-        [FormerlySerializedAs("MaxDamage")] public float maxDamage;
-        [FormerlySerializedAs("IsActive")] public bool isActive;
-        [FormerlySerializedAs("Price")] public int price;
-        
-        public FuelType fuelType;
+        // Можно добавить список совместимых запчастей, если нужно
     }
 }

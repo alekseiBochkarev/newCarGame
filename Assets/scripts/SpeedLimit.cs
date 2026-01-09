@@ -5,6 +5,12 @@ using UnityEngine;
 public class SpeedLimit : MonoBehaviour
 {
 	public float speed;
+	private Movecar _movecar;
+
+	void Start()
+	{
+		_movecar = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Movecar>();
+	}
 
 	void OnTriggerStay2D(Collider2D other)
 	{
@@ -12,21 +18,21 @@ public class SpeedLimit : MonoBehaviour
 		{
 			if (speed >= 40)
 			{
-				GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Movecar>().Braker();
+				_movecar.Braker();
 			}
 			if (speed <= 39)
 			{
-				GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Movecar>().DeBraker();
+				_movecar.DeBraker();
 			}
 
 		}
 	}
 	private void OnTriggerExit2D(Collider2D collision)
 	{
-		GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Movecar>().DeBraker();
+		_movecar.DeBraker();
 	}
 	void Update()
 	{
-		speed = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Movecar>().speed;
+		speed = _movecar.speed;
 	}
 }

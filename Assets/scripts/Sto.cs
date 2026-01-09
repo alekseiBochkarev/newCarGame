@@ -96,13 +96,21 @@ public class Sto : MonoBehaviour {
 	[Header("панели моторов и описаний")]
 	public GameObject PMot1, PMot2, PMot3, PMot4, PMot5, PMot6, PMot7, PMot8, PMot9, PMot10, PMot11, PMot12, PMot13, PMot14, PMot15, PMot16, PMot17, PMot18, PMot19, PMot20, PMot21, PMot22, PMot23, PMot24, PMot25, PMot26, PMot27, PMot28, PMot29, PMot30, PMot31, PMot32, PMot33, PMot34, PMot35, PMot36;
 
-	public VehicleDatabase vehicleDatabase;
+	private VehicleDatabase vehicleDatabase;
 	//bak - fuel
 	//ressori - carring - 2
 	//kolodki - brakeforce+kolodkires - 2
 	//motor - damage+maxSpeed+accelerator+toplivo - 2
 
 	void Start () {
+		Debug.Log("Объект активирован!");
+		
+		vehicleDatabase = VehicleDatabaseHolder.Instance.vehicleDatabase;
+		if (vehicleDatabase == null)
+		{
+			Debug.LogError("VehicleDatabase не найден в Movecar!");
+			return;
+		}
 		Updater ();
 	}
 
@@ -880,7 +888,7 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 500)
 						{
 							Main.Money -= 500;
@@ -899,7 +907,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
@@ -915,10 +923,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 3000)
 						{
 							Main.Money -= 3000;
@@ -937,7 +945,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 7000)
 						{
 							Main.Money -= 7000;
@@ -1152,7 +1160,7 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 700)
 						{
 							Main.Money -= 700;
@@ -1171,7 +1179,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2500)
 						{
 							Main.Money -= 2500;
@@ -1187,10 +1195,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+            case 51:
+            case 52:
+            case 53:
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
@@ -1209,7 +1217,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 9000)
 						{
 							Main.Money -= 9000;
@@ -1809,32 +1817,32 @@ public void BuyNewKol () {
 		case 8:
 		case 9:
 		case 10:
-            case 54:
-                NBak1.SetActive (true);
+		case 54:
+			NBak1.SetActive (true);
 			NBak2.SetActive (true);
 			break;
 		case 2:
 		case 11:
 		case 12:
 		case 13:
-            case 55:
-                NBak3.SetActive (true);
+		case 55:
+			NBak3.SetActive (true);
 			NBak4.SetActive (true);
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                NBak5.SetActive (true);
+		case 50:
+		case 51:
+		case 52:
+		case 53:
+			NBak5.SetActive (true);
 			NBak6.SetActive (true);
 			break;
 		case 4:
 		case 14:
 		case 15:
 		case 16:
-            case 56:
-                NBak7.SetActive (true);
+		case 56:
+			NBak7.SetActive (true);
 			NBak8.SetActive (true);
 			break;
 		case 5:
@@ -2451,7 +2459,7 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
@@ -2468,7 +2476,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
@@ -2482,10 +2490,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
@@ -2502,7 +2510,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
@@ -2702,7 +2710,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
@@ -2716,10 +2724,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
@@ -2736,7 +2744,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
@@ -3021,32 +3029,32 @@ public void BuyNewKol () {
 		case 8:
 		case 9:
 		case 10:
-            case 54:
-                NRes1.SetActive (true);
+		case 54:
+			NRes1.SetActive (true);
 			NRes2.SetActive (true);
 			break;
 		case 2:
 		case 11:
 		case 12:
 		case 13:
-            case 55:
-                NRes3.SetActive (true);
+		case 55:
+			NRes3.SetActive (true);
 			NRes4.SetActive (true);
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                NRes5.SetActive (true);
+		case 50:
+		case 51:
+		case 52:
+		case 53:
+			NRes5.SetActive (true);
 			NRes6.SetActive (true);
 			break;
 		case 4:
 		case 14:
 		case 15:
 		case 16:
-            case 56:
-                NRes7.SetActive (true);
+		case 56:
+			NRes7.SetActive (true);
 			NRes8.SetActive (true);
 			break;
 		case 5:
@@ -3448,31 +3456,31 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
-                        Main.Money -= 1000;
+			case 54:
+				Main.Money -= 1000;
 				carrying = 0.8f;
 				break;
 			case 2:
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
-                        Main.Money -= 2000;
+			case 55:
+				Main.Money -= 2000;
 				carrying = 1.1f;
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
-                        Main.Money -= 5000;
+			case 50:
+			case 51:
+			case 52:
+			case 53:
+				Main.Money -= 5000;
 				carrying = 2.5f;
 				break;
 			case 4:
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
                         Main.Money -= 5000;
 				carrying = 2f;
 				break;
@@ -3534,31 +3542,31 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
-                        Main.Money -= 2000;
+			case 54:
+				Main.Money -= 2000;
 				carrying = 1f;
 				break;
 			case 2:
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
-                        Main.Money -= 5000;
+			case 55:
+				Main.Money -= 5000;
 				carrying = 1.5f;
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
-                        Main.Money -= 10000;
+			case 50:
+			case 51:
+			case 52:
+			case 53:
+				Main.Money -= 10000;
 				carrying = 3f;
 				break;
 			case 4:
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
                         Main.Money -= 10000;
 				carrying = 2.5f;
 				break;
@@ -5172,6 +5180,7 @@ public void BuyNewKol () {
 
 
 	public void SetSTO () {
+		/*
 		VehicleEntry entry = vehicleDatabase.vehicles.Find(v => v.carNumber == Main.CarNumber);
 		if (entry != null)
 		{
@@ -5192,7 +5201,7 @@ public void BuyNewKol () {
 				carrying,
 				maxSpeed
 			);
-		}
+		}*/
 		switch (carnumber) {
 		case 0:
 
@@ -5374,7 +5383,7 @@ public void BuyNewKol () {
 			BBoughtAntiradar.SetActive (true);
 		}
 		carnumber = Main.CarNumber;
-
+		/*
 		VehicleEntry entry = vehicleDatabase.vehicles.Find(v => v.carNumber == carnumber);
 
 		if (entry != null && entry.data != null && entry.data.vehiclePrefab != null)
@@ -5396,7 +5405,7 @@ public void BuyNewKol () {
 			maxdamage = data.maxDamage;
 			carrying = data.carryingCapacity;
 			maxSpeed = data.maxSpeed;
-		}
+		}*/
 		carnumber = Main.CarNumber;
 		switch (carnumber) {
 		case 0:
@@ -5493,10 +5502,10 @@ public void BuyNewKol () {
 			}
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
+		case 50:
+        case 51:
+        case 52:
+        case 53:
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
 			dvig = Dvigateli.DvigUazcomandos;
@@ -6147,7 +6156,7 @@ public void BuyNewKol () {
 				break;
 			}
 				break;
-			case 57:				
+		case 57:				
 				CloseMotorRemont();
 				CloseKolodkaRemont();
 				dvig = Dvigateli.DvigAMOF15;

@@ -39,7 +39,8 @@ public class Azsscript : MonoBehaviour {
 	private static float pricetoplivoG = 23f;
 	private static float pricetoplivoD = 45f;
 	
-	public VehicleDatabase vehicleDatabase;
+	private VehicleDatabase _vehicleDatabase;
+	private VehicleRuntime _vehicle;
 	private int _carNumber;
 	private VehicleEntry _entry;
 	private string _vehicleId;
@@ -68,21 +69,35 @@ public class Azsscript : MonoBehaviour {
     void OnEnable()
     {
 	    Debug.Log("Объект активирован!");
-	    _carNumber = Main.CarNumber;
-	    _entry = vehicleDatabase.vehicles.Find(v => v.carNumber == _carNumber);
 
+	    _vehicleDatabase = VehicleDatabaseHolder.Instance.vehicleDatabase;
+	    if (_vehicleDatabase == null)
+	    {
+		    Debug.LogError("VehicleDatabase не найден в AzsScript!");
+		    return;
+	    }
+
+	    _entry = _vehicleDatabase.vehicles.Find(v => v.carNumber == Main.CarNumber);
 	    if (_entry == null || _entry.data == null)
 	    {
 		    Debug.LogError("Машина не найдена в базе данных!");
 		    return;
 	    }
+
 	    _vehicleId = _entry.data.id;
-	    _state = VehicleSaveSystem.LoadVehicleState(_vehicleId);
+	    Debug.Log($"_vehicleId: {_vehicleId}");
+
+	    var loadedState = VehicleSaveSystem.LoadVehicleState(_vehicleId);
+	    _vehicle = new VehicleRuntime(_entry.data, loadedState);
+
+	    // Применяем характеристики установленных запчастей
+	    _vehicle.ApplyInstalledParts();
     }
 
     public void SetNewParams ()
     {
 	    _state.fuel = fuel;
+	    SaveCurrentVehicle();
     }
 
 
@@ -92,67 +107,100 @@ public class Azsscript : MonoBehaviour {
 	}
 	public void CloseNotMoney() { NotMoney.SetActive(false); }
 
-	void Update ()
+	void Update()
 	{
-		fuel = _state.fuel;
-		maxfuel = _state.maxFuel;
-		fuelType = _state.fuelType;
-		switch (fuelType)
+		if (_vehicle == null) return;
+
+		UpdateFuelInfo();
+		HandleFuelPurchase();
+		UpdateFuelUI();
+		UpdateUIText();
+	}
+	
+	void UpdateFuelInfo()
+	{
+		fuel = _vehicle.state.fuel;
+		maxfuel = _vehicle.state.maxFuel;
+		fuelType = _vehicle.state.fuelType;
+
+		price = fuelType switch
 		{
-			case FuelType.Diesel:
-				price = pricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			case FuelType.Gas:
-				price = pricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case FuelType.Gasoline:
-				price = pricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case FuelType.Methane:
-				price = pricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-		}
-		if (pokupaem) {
-			if (targetfuel > 0) {
-				if(Main.Money >= (int)price) { 
+			FuelType.Diesel => pricetoplivoD,
+			FuelType.Gas => pricetoplivoG,
+			FuelType.Gasoline => pricetoplivoB,
+			FuelType.Methane => pricetoplivoM,
+			_ => 0
+		};
+
+		SetFuelTypeUI(fuelType);
+	}
+	
+	void SetFuelTypeUI(FuelType type)
+	{
+		M.SetActive(type == FuelType.Methane);
+		B.SetActive(type == FuelType.Gasoline);
+		G.SetActive(type == FuelType.Gas);
+		D.SetActive(type == FuelType.Diesel);
+	}
+	
+	void HandleFuelPurchase()
+	{
+		if (!pokupaem) return;
+
+		if (targetfuel > 0)
+		{
+			if (Main.Money >= (int)price)
+			{
 				targetfuel--;
 				fuel++;
 				litri++;
 				dengi += (int)price;
 				Main.Money -= (int)price;
 				azsSound.SetActive(true);
-				}
-				else {
-					pokupaem = false;
-					azsSound.SetActive(false);
-					NotMoney.SetActive(true);
-				}
-			} else {
+			}
+			else
+			{
 				pokupaem = false;
 				azsSound.SetActive(false);
-
+				NotMoney.SetActive(true);
 			}
 		}
-		fuelstrelka.transform.rotation = Quaternion.Lerp (transform.rotation, Quaternion.Euler (0, 0, (fuel/maxfuel * (-102))), 5);
-		SetNewParams ();
-		litritext.text = litri.ToString () + " L";
-		dengitext.text = dengi.ToString () + " R";
+		else
+		{
+			pokupaem = false;
+			azsSound.SetActive(false);
+		}
+
+		_vehicle.state.fuel = fuel; // Обновляем состояние
+	}
+	
+	void UpdateFuelUI()
+	{
+		fuelstrelka.transform.rotation = Quaternion.Lerp(
+			transform.rotation,
+			Quaternion.Euler(0, 0, (fuel / maxfuel * -102)),
+			5
+		);
+	}
+	
+	void UpdateUIText()
+	{
+		litritext.text = $"{litri} L";
+		dengitext.text = $"{dengi} R";
+	}
+	
+	void SaveCurrentVehicle()
+	{
+		if (_vehicle == null)
+		{
+			Debug.LogWarning("VehicleRuntime не инициализирован, сохранение невозможно.");
+			return;
+		}
+
+		VehicleState saveData = _vehicle.ToSaveData();
+		VehicleSaveSystem.SaveVehicleState(saveData);
+
+		Debug.Log("Состояние машины сохранено.");
 	}
 
 	public void CloseTerminal () 
