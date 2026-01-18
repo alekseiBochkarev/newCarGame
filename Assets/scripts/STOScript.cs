@@ -13,6 +13,13 @@ public class StoScript : MonoBehaviour
     [SerializeField] private BrakePadDatabase brakePadDatabase;
     [SerializeField] private Transform brakePanelParent;
     [SerializeField] private GameObject brakeButtonPrefab;
+    [SerializeField] private FuelTankDatabase fuelTankDatabase;
+    [SerializeField] private Transform fuelTankPanelParent;
+    [SerializeField] private GameObject fuelTankButtonPrefab;
+    
+    [SerializeField] private Button engineButton;
+    [SerializeField] private Button brakeButton;
+    [SerializeField] private Button fuelTankButton;
     
     public Text motortextcur;
     public Text kolodkitextcur;
@@ -35,9 +42,59 @@ public class StoScript : MonoBehaviour
         _vehicle = new VehicleRuntime(entry.data, state);
         _vehicle.ApplyInstalledParts();
 
-        ShowSuspensionOptions();
-        ShowEngineOptions();
-        ShowBrakeOptions();
+        engineButton.onClick.AddListener(ShowEngineOptions);
+        brakeButton.onClick.AddListener(ShowBrakeOptions);
+        fuelTankButton.onClick.AddListener(ShowFuelTankOptions);
+    }
+    
+    void ShowFuelTankOptions()
+    {
+        ClearFuelTankPanel();
+
+        var compatible = fuelTankDatabase.GetCompatible(_vehicle.vehicleData);
+        foreach (var tank in compatible)
+        {
+            var buttonGO = Instantiate(fuelTankButtonPrefab, fuelTankPanelParent);
+            var button = buttonGO.GetComponent<Button>();
+            var label = buttonGO.GetComponentInChildren<Text>();
+            label.text = $"{tank.partName} ({tank.price} R)";
+
+            button.onClick.AddListener(() => TryBuyFuelTank(tank));
+        }
+    }
+    
+    void TryBuyFuelTank(FuelTankData tank)
+    {
+        if (Main.Money >= tank.price)
+        {
+            Main.Money -= tank.price;
+            _vehicle.InstallPart(tank);
+            VehicleSaveSystem.SaveVehicleState(_vehicle.ToSaveData());
+        }
+        else
+        {
+            Debug.Log("Недостаточно средств");
+            notMoney.SetActive(true);
+        }
+
+        UpdateFuelTankUI();
+    }
+    
+    void ClearFuelTankPanel()
+    {
+        foreach (Transform child in fuelTankPanelParent)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+    
+    void UpdateFuelTankUI()
+    {
+        var installed = _vehicle.GetInstalledPart<FuelTankData>();
+        if (installed != null)
+        {
+            Debug.Log($"Установлен бак: {installed.partData.partName}");
+        }
     }
 
     void ShowSuspensionOptions()
