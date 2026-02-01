@@ -32,6 +32,9 @@ public class Azsscript : MonoBehaviour {
 
 	public GameObject pnlCafe;
 	public GameObject insideAZS;
+	public GameObject Zanaves;
+	public Animator anim;
+	public AudioSource door, pic;
 
 	//cheni na toplivo
 	private static float pricetoplivoM = 16f;
@@ -48,28 +51,32 @@ public class Azsscript : MonoBehaviour {
 
     public void OpenPnlCafe()
 	{
-		pnlCafe.SetActive(true);
+        pic.Play();
+        pnlCafe.SetActive(true);
 	}
 
     public void ClosePnlCafe()
     {
+        pic.Play();
         pnlCafe.SetActive(false);
     }
 
     public void OpenInsideAZS()
     {
+        pic.Play();
         insideAZS.SetActive(true);
     }
 
     public void CloseInsideAZS()
     {
+		pic.Play();
         insideAZS.SetActive(false);
     }
     
     void OnEnable()
     {
 	    Debug.Log("Объект активирован!");
-
+	    
 	    _vehicleDatabase = VehicleDatabaseHolder.Instance.vehicleDatabase;
 	    if (_vehicleDatabase == null)
 	    {
@@ -99,7 +106,6 @@ public class Azsscript : MonoBehaviour {
 	    _state.fuel = fuel;
 	    SaveCurrentVehicle();
     }
-
 
 	public void Buytoplivo () {
 		targetfuel = maxfuel - fuel;
@@ -205,7 +211,8 @@ public class Azsscript : MonoBehaviour {
 
 	public void CloseTerminal () 
 	{
-		litri = 0;
+        pic.Play();
+        litri = 0;
 		dengi = 0;
 		insideAZS.SetActive (true);
 	}

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Main : MonoBehaviour {
 
-	private static int money = 5000;
+	private static int money = 50000000;
 	private static int bank_xp_kas = 100;
 	private static float cost;
 	private static int score;
