@@ -7,6 +7,12 @@ namespace Cars
         public static VehicleDatabaseHolder Instance;
 
         public VehicleDatabase vehicleDatabase;
+        
+        public SuspensionDatabase suspensionDatabase;
+        public BrakePadDatabase brakePadDatabase;
+        public EngineDatabase engineDatabase;
+        public FuelTankDatabase fuelTankDatabase;
+
 
         void Awake()
         {

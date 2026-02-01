@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -14,10 +15,42 @@ namespace Cars
         {
             vehicleData = data;
             state = loadedState ?? new VehicleState { id = data.id };
+
+            if (state.installedParts != null)
+            {
+                foreach (var saved in state.installedParts)
+                {
+                    var partData = FindPartDataById(saved.partId);
+                    if (partData != null)
+                    {
+                        var instance = new InstalledPartInstance
+                        {
+                            partData = partData,
+                            currentDurability = saved.currentDurability
+                        };
+
+                        installedParts.Add(instance);
+                        
+                    }
+                }
+            }
         }
+        
+        private PartData FindPartDataById(string partId)
+        {
+            return PartResolver.FindPartById(partId);
+        }
+        
 
         public void InstallPart(PartData part)
         {
+            // Удаляем старую часть того же типа
+            var existing = installedParts.FirstOrDefault(p => p.partData.GetType() == part.GetType());
+            if (existing != null)
+            {
+                installedParts.Remove(existing);
+            }
+            
             if (part is IAppliablePart appliable)
             {
                 appliable.ApplyTo(state);
@@ -64,12 +97,13 @@ namespace Cars
         {
             return installedParts.FirstOrDefault(p => p.partData is T);
         }
-
-        public T GetPartData<T>() where T : PartData
+        
+        public bool HasPart(PartData part)
         {
-            return installedParts
-                .FirstOrDefault(p => p.partData is T)?
-                .partData as T;
+            Debug.Log($"ПРОВЕРЯЕМ ЗАПЧАСТЬ {part.partName}");
+            var result = installedParts.Any(p => p.partData.partName == part.partName);
+            Debug.Log($"результат {result}");
+            return result;
         }
     }
 }

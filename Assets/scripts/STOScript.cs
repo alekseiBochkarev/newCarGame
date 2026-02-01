@@ -1,22 +1,39 @@
-﻿using Cars;
+﻿using System;
+using System.Collections.Generic;
+using Cars;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class StoScript : MonoBehaviour
 {
-    [SerializeField] private SuspensionDatabase suspensionDatabase;
-    [SerializeField] private Transform suspensionPanelParent;
-    [SerializeField] private GameObject suspensionButtonPrefab;
-    [SerializeField] private EngineDatabase engineDatabase;
-    [SerializeField] private Transform enginePanelParent;
-    [SerializeField] private GameObject engineButtonPrefab;
-    [SerializeField] private BrakePadDatabase brakePadDatabase;
-    [SerializeField] private Transform brakePanelParent;
-    [SerializeField] private GameObject brakeButtonPrefab;
-    [SerializeField] private FuelTankDatabase fuelTankDatabase;
-    [SerializeField] private Transform fuelTankPanelParent;
-    [SerializeField] private GameObject fuelTankButtonPrefab;
+    [Header("префаб кнопок на панелях запчатей (конкретные маторы/колодки и прочее")]
+    [SerializeField] private GameObject partButtonPrefab;
     
+    [Header("Подвеска")]
+    [SerializeField] private GameObject suspensionPanelParent;
+    [SerializeField] private Image suspensionInfoPanel;
+    [SerializeField] private Text suspensionInfoText;
+    [SerializeField] private Button buySuspensionButton;
+    
+    [Header("Двигатели")]
+    [SerializeField] private GameObject enginePanelParent;
+    [SerializeField] private Image engineInfoPanel;
+    [SerializeField] private Text engineInfoText;
+    [SerializeField] private Button buyEngineButton;
+    
+    [Header("Тормозные колодки")]
+    [SerializeField] private GameObject brakePanelParent;
+    [SerializeField] private Image brakeInfoPanel;
+    [SerializeField] private Text brakeInfoText;
+    [SerializeField] private Button buyBrakeButton;
+    
+    [Header("Баки")]
+    [SerializeField] private GameObject fuelTankPanelParent;
+    [SerializeField] private Image fuelTankInfoPanel;
+    [SerializeField] private Text fuelTankInfoText;
+    [SerializeField] private Button buyfuelTankButton;
+    
+    [Header("Кнопки выбора панелей покупки")]
     [SerializeField] private Button engineButton;
     [SerializeField] private Button brakeButton;
     [SerializeField] private Button fuelTankButton;
@@ -45,175 +62,7 @@ public class StoScript : MonoBehaviour
         engineButton.onClick.AddListener(ShowEngineOptions);
         brakeButton.onClick.AddListener(ShowBrakeOptions);
         fuelTankButton.onClick.AddListener(ShowFuelTankOptions);
-    }
-    
-    void ShowFuelTankOptions()
-    {
-        ClearFuelTankPanel();
-
-        var compatible = fuelTankDatabase.GetCompatible(_vehicle.vehicleData);
-        foreach (var tank in compatible)
-        {
-            var buttonGO = Instantiate(fuelTankButtonPrefab, fuelTankPanelParent);
-            var button = buttonGO.GetComponent<Button>();
-            var label = buttonGO.GetComponentInChildren<Text>();
-            label.text = $"{tank.partName} ({tank.price} R)";
-
-            button.onClick.AddListener(() => TryBuyFuelTank(tank));
-        }
-    }
-    
-    void TryBuyFuelTank(FuelTankData tank)
-    {
-        if (Main.Money >= tank.price)
-        {
-            Main.Money -= tank.price;
-            _vehicle.InstallPart(tank);
-            VehicleSaveSystem.SaveVehicleState(_vehicle.ToSaveData());
-        }
-        else
-        {
-            Debug.Log("Недостаточно средств");
-            notMoney.SetActive(true);
-        }
-
-        UpdateFuelTankUI();
-    }
-    
-    void ClearFuelTankPanel()
-    {
-        foreach (Transform child in fuelTankPanelParent)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-    
-    void UpdateFuelTankUI()
-    {
-        var installed = _vehicle.GetInstalledPart<FuelTankData>();
-        if (installed != null)
-        {
-            Debug.Log($"Установлен бак: {installed.partData.partName}");
-        }
-    }
-
-    void ShowSuspensionOptions()
-    {
-        ClearSuspensionPanel();
-
-        var compatible = suspensionDatabase.GetCompatible(_vehicle.vehicleData);
-        foreach (var suspension in compatible)
-        {
-            var buttonGO = Instantiate(suspensionButtonPrefab, suspensionPanelParent);
-            var button = buttonGO.GetComponent<Button>();
-            var label = buttonGO.GetComponentInChildren<Text>();
-            label.text = $"{suspension.partName} ({suspension.price} R)";
-
-            button.onClick.AddListener(() => TryBuySuspension(suspension));
-        }
-    }
-
-    void TryBuySuspension(SuspensionData suspension)
-    {
-        if (Main.Money >= suspension.price)
-        {
-            Main.Money -= suspension.price;
-            _vehicle.InstallPart(suspension);
-            VehicleSaveSystem.SaveVehicleState(_vehicle.ToSaveData());
-
-            Debug.Log($"Установлены рессоры: {suspension.partName}");
-        }
-        else
-        {
-            Debug.Log("Недостаточно средств");
-            notMoney.SetActive(true);
-        }
-    }
-
-    void ClearSuspensionPanel()
-    {
-        foreach (Transform child in suspensionPanelParent)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-
-    void ShowEngineOptions()
-    {
-        ClearEnginePanel();
-
-        var compatible = engineDatabase.GetCompatible(_vehicle.vehicleData);
-        foreach (var engine in compatible)
-        {
-            var buttonGO = Instantiate(engineButtonPrefab, enginePanelParent);
-            var button = buttonGO.GetComponent<Button>();
-            var label = buttonGO.GetComponentInChildren<Text>();
-            label.text = $"{engine.partName} ({engine.price} R)";
-
-            button.onClick.AddListener(() => TryBuyEngine(engine));
-        }
-    }
-
-    void TryBuyEngine(EngineData engine)
-    {
-        if (Main.Money >= engine.price)
-        {
-            Main.Money -= engine.price;
-            _vehicle.InstallPart(engine);
-            VehicleSaveSystem.SaveVehicleState(_vehicle.ToSaveData());
-
-            Debug.Log($"Установлен мотор: {engine.partName}");
-        }
-        else
-        {
-            Debug.Log("Недостаточно средств");
-            notMoney.SetActive(true);
-        }
-
         Updater();
-    }
-
-    void ClearEnginePanel()
-    {
-        foreach (Transform child in enginePanelParent)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-    
-    void UpdateResourceTexts()
-    {
-        var engine = _vehicle.GetInstalledPart<EngineData>();
-        var brakes = _vehicle.GetInstalledPart<BrakePadData>();
-
-        int motorRes = (int)(engine?.currentDurability ?? 0);
-        int kolodkiRes = (int)(brakes?.currentDurability ?? 0);
-
-        float motorMax = engine?.partData.MaxDurability ?? 1f;
-        float koeff = motorRes / motorMax;
-        int costMotor = (int)((1 - koeff) * engine?.partData.price * 0.7f);
-
-        if (Main.Language == 1)
-        {
-            motortextcur.text = $"Ресурс: {motorRes} km";
-            kolodkitextcur.text = $"Ресурс: {kolodkiRes} km";
-            costmotorText.text = $"Цена: {costMotor} R";
-            costkolotdkiText.text = $"Цена: {brakes?.partData.price ?? 0} R";
-        }
-        else
-        {
-            motortextcur.text = $"Resource: {motorRes} km";
-            kolodkitextcur.text = $"Resource: {kolodkiRes} km";
-            costmotorText.text = $"Price: {costMotor} R";
-            costkolotdkiText.text = $"Price: {brakes?.partData.price ?? 0} R";
-        }
-    }
-    
-    void UpdateAntiradarUI()
-    {
-        bool hasAntiradar = Dvigateli.Antiradar >= 1;
-        bBuyAntiradar.SetActive(!hasAntiradar);
-        bBoughtAntiradar.SetActive(hasAntiradar);
     }
     
     void LoadVehicleRuntime()
@@ -225,31 +74,48 @@ public class StoScript : MonoBehaviour
         _vehicle.ApplyInstalledParts();
     }
     
-    void ShowBrakeOptions()
+    void ShowPartOptions<T>(
+        List<T> compatibleParts,
+        Transform parentTransform,
+        Action<T> onClickCallback
+    ) where T : PartData
     {
-        ClearBrakePanel();
-
-        var compatible = brakePadDatabase.GetCompatible(_vehicle.vehicleData);
-        foreach (var pad in compatible)
+        foreach (var part in compatibleParts)
         {
-            var buttonGO = Instantiate(brakeButtonPrefab, brakePanelParent);
+            var buttonGO = Instantiate(partButtonPrefab, parentTransform);
             var button = buttonGO.GetComponent<Button>();
             var label = buttonGO.GetComponentInChildren<Text>();
-            label.text = $"{pad.partName} ({pad.price} R)";
+            label.text = $"{part.partName} ({part.price} R)";
 
-            button.onClick.AddListener(() => TryBuyBrakePad(pad));
+            var iconImage = buttonGO.GetComponent<Image>();
+            if (iconImage != null && part.icon != null)
+            {
+                iconImage.sprite = part.icon;
+            }
+
+            button.onClick.AddListener(() => onClickCallback(part));
         }
     }
     
-    void TryBuyBrakePad(BrakePadData pad)
+    void ClearPartPanel(Transform container)
     {
-        if (Main.Money >= pad.price)
+        foreach (Transform child in container)
         {
-            Main.Money -= pad.price;
-            _vehicle.InstallPart(pad);
+            Destroy(child.gameObject);
+        }
+    }
+    
+    void TryBuyPart<T>(T part, Action<T> onSuccess = null) where T : PartData
+    {
+        if (Main.Money >= part.price)
+        {
+            Main.Money -= part.price;
+            _vehicle.InstallPart(part);
             VehicleSaveSystem.SaveVehicleState(_vehicle.ToSaveData());
-            
-            Debug.Log($"Установлена колодка: {pad.partName}");
+
+            Debug.Log($"Установлена запчасть: {part.partName}");
+
+            onSuccess?.Invoke(part);
         }
         else
         {
@@ -257,24 +123,198 @@ public class StoScript : MonoBehaviour
             notMoney.SetActive(true);
         }
 
-        UpdateBrakeUI();
+        Updater();
     }
     
-    void ClearBrakePanel()
+    void ShowFuelTankOptions()
     {
-        foreach (Transform child in brakePanelParent)
+        var compatible = VehicleDatabaseHolder.Instance.fuelTankDatabase.GetCompatible(_vehicle.vehicleData);
+        
+        fuelTankPanelParent.SetActive(true);
+
+        var bBakiTransform = fuelTankPanelParent.transform.Find("Bbaki").transform;
+        ClearPartPanel(bBakiTransform);
+
+        ShowPartOptions(
+            compatible,
+            bBakiTransform,
+            ShowFuelTankDetails
+        );
+    }
+    
+    void ShowFuelTankDetails(FuelTankData fuelTank)
+    {
+        fuelTankInfoPanel.gameObject.SetActive(true);
+
+        // Установка изображения бака
+        fuelTankInfoPanel.sprite = fuelTank.icon; 
+
+        // Установка текста
+        fuelTankInfoText.text =
+            $"<b>{fuelTank.partName}</b>\n" +
+            $"Объем: {fuelTank.maxFuel}\n" +
+            $"Цена: {fuelTank.price} R";
+
+        // Настройка кнопки
+        buyfuelTankButton.gameObject.SetActive(true);
+        buyfuelTankButton.onClick.RemoveAllListeners();
+        buyfuelTankButton.onClick.AddListener(() => TryBuyPart(fuelTank, p => Debug.Log($"Установлен бак: {p.partName}" )));
+
+        // Проверка, установлен ли уже этот двигатель
+        if (_vehicle.HasPart(fuelTank))
         {
-            Destroy(child.gameObject);
+            buyfuelTankButton.interactable = false;
+            buyfuelTankButton.GetComponentInChildren<Text>().text = "Установлен";
+        }
+        else
+        {
+            buyfuelTankButton.interactable = true;
+            buyfuelTankButton.GetComponentInChildren<Text>().text = "Купить";
         }
     }
     
-    void UpdateBrakeUI()
+    void ShowSuspensionOptions()
     {
-        var installed = _vehicle.GetInstalledPart<BrakePadData>();
-        if (installed != null)
+        var compatible = VehicleDatabaseHolder.Instance.suspensionDatabase.GetCompatible(_vehicle.vehicleData);
+        
+        suspensionPanelParent.SetActive(true);
+
+        var bSuspensionTransform = suspensionPanelParent.transform.Find("Suspension").transform;
+        ClearPartPanel(bSuspensionTransform);
+
+        ShowPartOptions(
+            compatible,
+            bSuspensionTransform,
+            ShowSuspensionDetails
+        );
+    }
+    
+    void ShowSuspensionDetails(SuspensionData suspension)
+    {
+        suspensionInfoPanel.gameObject.SetActive(true);
+
+        // Установка изображения подвески
+        suspensionInfoPanel.sprite = suspension.icon; 
+
+        // Установка текста
+        fuelTankInfoText.text =
+            $"<b>{suspension.partName}</b>\n" +
+            $"Грузоподъемность: {suspension.carrying}\n" +
+            $"Цена: {suspension.price} R";
+
+        // Настройка кнопки
+        buySuspensionButton.gameObject.SetActive(true);
+        buySuspensionButton.onClick.RemoveAllListeners();
+        buySuspensionButton.onClick.AddListener(() => TryBuyPart(suspension, p => Debug.Log($"Установлена подвеска: {p.partName}" )));
+        
+        // Проверка, установлен ли уже этот двигатель
+        if (_vehicle.HasPart(suspension))
         {
-            // Можно подсветить кнопку, показать "установлено", и т.д.
-            Debug.Log($"Установлены колодки: {installed.partData.partName}");
+            buySuspensionButton.interactable = false;
+            buySuspensionButton.GetComponentInChildren<Text>().text = "Установлен";
+        }
+        else
+        {
+            buySuspensionButton.interactable = true;
+            buySuspensionButton.GetComponentInChildren<Text>().text = "Купить";
+        }
+    }
+    
+    void ShowEngineOptions()
+    {
+        var compatible = VehicleDatabaseHolder.Instance.engineDatabase.GetCompatible(_vehicle.vehicleData);
+        enginePanelParent.SetActive(true);
+
+        var bmotorsTransform = enginePanelParent.transform.Find("Bmotors").transform;
+        ClearPartPanel(bmotorsTransform);
+
+        ShowPartOptions(
+            compatible,
+            bmotorsTransform,
+            ShowEngineDetails
+        );
+    }
+    
+    void ShowEngineDetails(EngineData engine)
+    {
+        engineInfoPanel.gameObject.SetActive(true);
+
+        // Установка изображения мотора
+        engineInfoPanel.sprite = engine.icon; // Предполагается, что в EngineData есть поле Sprite image
+
+        // Установка текста
+        engineInfoText.text =
+            $"<b>{engine.partName}</b>\n" +
+            $"Тип топлива: {engine.fuelType}\n" +
+            $"Ускорение: {engine.acceleration} м/с²\n" +
+            $"Макс. скорость: {engine.maxSpeed} км/ч\n" +
+            $"Макс. мощность: {engine.maxDamage}\n" +
+            $"Ресурс: {engine.motorResMax} км\n" +
+            $"Цена: {engine.price} R";
+
+        // Настройка кнопки
+        buyEngineButton.gameObject.SetActive(true);
+        buyEngineButton.onClick.RemoveAllListeners();
+        buyEngineButton.onClick.AddListener(() => TryBuyPart(engine, p => Debug.Log($"Установлен двигатель: {p.partName}" )));
+        
+        // Проверка, установлен ли уже этот двигатель
+        if (_vehicle.HasPart(engine))
+        {
+            buyEngineButton.interactable = false;
+            buyEngineButton.GetComponentInChildren<Text>().text = "Установлен";
+        }
+        else
+        {
+            buyEngineButton.interactable = true;
+            buyEngineButton.GetComponentInChildren<Text>().text = "Купить";
+        }
+    }
+    
+    void ShowBrakeOptions()
+    {
+        var compatible = VehicleDatabaseHolder.Instance.brakePadDatabase.GetCompatible(_vehicle.vehicleData);
+        brakePanelParent.SetActive(true);
+
+        var bBrakesTransform = brakePanelParent.transform.Find("Bkol").transform;
+        ClearPartPanel(bBrakesTransform);
+
+        ShowPartOptions(
+            compatible,
+            bBrakesTransform,
+            ShowBrakePadsDetails
+        );
+    }
+    
+    void ShowBrakePadsDetails(BrakePadData brakePad)
+    {
+        brakeInfoPanel.gameObject.SetActive(true);
+
+        // Установка изображения мотора
+        brakeInfoPanel.sprite = brakePad.icon; // Предполагается, что в EngineData есть поле Sprite image
+
+        // Установка текста
+        brakeInfoText.text =
+            $"<b>{brakePad.partName}</b>\n" +
+            $"Торможение: {brakePad.maxBrakeForce}\n" +
+            $"Ресурс: {brakePad.kolodkiResMax} км\n" +
+            $"Цена: {brakePad.price} R";
+
+        // Настройка кнопки
+        buyBrakeButton.gameObject.SetActive(true);
+        buyBrakeButton.onClick.RemoveAllListeners();
+        buyBrakeButton.onClick.AddListener(() => TryBuyPart(brakePad, p => Debug.Log($"Установлены колодки: {p.partName}" )));
+        
+
+        // Проверка, установлен ли уже этот двигатель
+        if (_vehicle.HasPart(brakePad))
+        {
+            buyBrakeButton.interactable = false;
+            buyBrakeButton.GetComponentInChildren<Text>().text = "Установлен";
+        }
+        else
+        {
+            buyBrakeButton.interactable = true;
+            buyBrakeButton.GetComponentInChildren<Text>().text = "Купить";
         }
     }
     
@@ -282,10 +322,85 @@ public class StoScript : MonoBehaviour
     {
         LoadVehicleRuntime();
         UpdateAntiradarUI();
-        //ShowInstalledParts();
         UpdateResourceTexts();
     }
     
+    void UpdateResourceTexts()
+    {
+        //надо это или нет????
+        var engine = _vehicle.GetInstalledPart<EngineData>();
+        var brakes = _vehicle.GetInstalledPart<BrakePadData>();
+
+        int motorRes = (int)(engine?.currentDurability ?? 0);
+        int kolodkiRes = (int)(brakes?.currentDurability ?? 0);
+
+        float motorMax = engine?.partData.MaxDurability ?? 1f;
+        float koeff = motorRes / motorMax;
+        int costMotor = (int)((1 - koeff) * engine?.partData.price * 0.7f);
+        
+        motortextcur.text = $"Ресурс: {motorRes} km";
+        kolodkitextcur.text = $"Ресурс: {kolodkiRes} km";
+        costmotorText.text = $"Цена: {costMotor} R";
+        costkolotdkiText.text = $"Цена: {brakes?.partData.price ?? 0} R";
+    }
     
+    void UpdateAntiradarUI()
+    {
+        bool hasAntiradar = Dvigateli.Antiradar >= 1;
+        bBuyAntiradar.SetActive(!hasAntiradar);
+        bBoughtAntiradar.SetActive(hasAntiradar);
+    }
+    
+    public void CloseNotmoney()
+    {
+        notMoney.SetActive(false);
+        Updater();
+    }
+
+    public void ClosePanels()
+    {
+        fuelTankPanelParent.SetActive(false);
+        enginePanelParent.SetActive(false);
+        brakePanelParent.SetActive(false);
+        //suspensionPanelParent.SetActive(false);
+    }
+    
+    public void RemontMotor () {
+        var engine = _vehicle.GetInstalledPart<EngineData>();
+        int motorRes = (int)(engine?.currentDurability ?? 0);
+        float motorMax = engine?.partData.MaxDurability ?? 1f;
+        float koefficient = motorRes / motorMax;
+        var costMotor = (int)((1 - koefficient) * engine?.partData.price * 0.7f);
+        
+        if(Main.Money >= costMotor) { 
+            Main.Money -= costMotor;
+            engine.currentDurability = motorMax;
+            _vehicle.state.acceleration = _vehicle.state.maxAcceleration;
+            _vehicle.state.damage = _vehicle.state.maxDamage;
+            Updater ();
+        }
+        else {
+            notMoney.SetActive(true);
+            Updater();
+        }
+    }
+
+    public void RemontKolodki () {
+        var brakes = _vehicle.GetInstalledPart<BrakePadData>();
+
+        float kolodkiMax = brakes?.partData.MaxDurability ?? 1f;
+        var costkolodki = brakes.partData.price;
+        
+        if(Main.Money >= costkolodki) { 
+            Main.Money -= costkolodki;
+            brakes.currentDurability = kolodkiMax;
+            _vehicle.state.brakeForce = _vehicle.state.maxBrakeForce;
+            Updater ();
+        }
+        else {
+            notMoney.SetActive(true);
+            Updater();
+        }
+    }
     
 }

@@ -224,7 +224,7 @@ public class localization : MonoBehaviour
     public Text Texhar28;
     public Text Texhar29;
     public Text Texhar30;    
-    public Text btnBuyNewDvsTx;
+    //public Text btnBuyNewDvsTx;
     public Text btnYouHaveDvsTx;
     [Header("КОЛОДКИ")]
     public Text TexharKolodki1;
@@ -593,7 +593,7 @@ public class localization : MonoBehaviour
             Texhar29.text = "ВИД ТОПЛИВА             ДТ\nМОЩНОСТЬ                  460 Л.С\nМАКС.СКОРОСТЬ         100 КМ / Ч\nРАСХОД ТОПЛИВА       35Л / 100КМ\nРЕССУРС ДВИГАТЕЛЯ  10.000 КМ\nЦЕНА                            120.000 r";
             Texhar30.text = "ВИД ТОПЛИВА             МЕТАН\nМОЩНОСТЬ                  520 Л.С\nМАКС.СКОРОСТЬ         110 КМ / Ч\nРАСХОД ТОПЛИВА       50Л / 100КМ\nРЕССУРС ДВИГАТЕЛЯ  14.000 КМ\nЦЕНА                            200.000 r";
 
-            btnBuyNewDvsTx.text = "КУПИТЬ";
+            //btnBuyNewDvsTx.text = "КУПИТЬ";
             btnYouHaveDvsTx.text = "УСТАНОВЛЕН";
 
             TexharKolodki1.text = "ОБЫЧНЫЕ ТОРМОЗА\nРЕСУРС  3.000 km\nЦЕНА   500 R";
@@ -919,7 +919,7 @@ public class localization : MonoBehaviour
             Texhar29.text = "FUEL TYPE             DIESEL FUEL\nPOWER                  460 Л.С\nMAX SPEED         100 КМ / H\nFUEL CONSUMPTION       35Л / 100КМ\nENGINE RESOURCE  10.000 КМ\nPRICE                            120.000 r";
             Texhar30.text = "FUEL TYPE             METHANE\nPOWER                  520 Л.С\nMAX SPEED         110 КМ / H\nFUEL CONSUMPTION       50Л / 100КМ\nENGINE RESOURCE  14.000 КМ\nPRICE                            200.000 r";
 
-            btnBuyNewDvsTx.text = "BUY";
+            //btnBuyNewDvsTx.text = "BUY";
             btnYouHaveDvsTx.text = "INSTALLED";
 
             TexharKolodki1.text = "STANDARD BRAKES\nRESOURCE  3.000 km\nPRICE   500 R";
