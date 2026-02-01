@@ -7,7 +7,11 @@ public class GarazhMenu : MonoBehaviour {
 	GameObject prefcarclon;
 	public Vector3 startpos = new Vector3 (0f, 0f, 0f);
 
-	public float kilometers;
+	public GameObject btnOpenPnlPricep;
+	public Animator animPnlPricep;
+
+
+    public float kilometers;
 	public float fuel;
 	public float motorResCurr;
 	public float kolodkiResCurr;
@@ -154,7 +158,21 @@ public class GarazhMenu : MonoBehaviour {
     public GameObject Icar56; //furgon + прицеп 13
 	public GameObject Icar57; //KAS AMO15
 	//prodaga mashini
-	public void SellCar () {
+
+
+	public void ClosePnlPricep()
+	{
+        animPnlPricep.SetTrigger("ClosePnlPricep");
+        btnOpenPnlPricep.SetActive(true);
+    }
+
+    public void OpenPnlPricep()
+    {
+        animPnlPricep.SetTrigger("OpenPnlPricep");
+        btnOpenPnlPricep.SetActive(false);
+    }
+
+    public void SellCar () {
 		kilometers = 0;
 		fuel = maxfuel;
 		motorResCurr = motorResMax;

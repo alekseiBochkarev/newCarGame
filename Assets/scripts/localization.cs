@@ -278,30 +278,30 @@ public class localization : MonoBehaviour
     #endregion
     #region AvtoSalon
     [Header("АВТОСАЛОН")]
-    public Text PICUPtx;
-    public Text VENtx;    
-    public Text COMBItx;
-    public Text FURGONtx;
-    public Text CARGOtx;
-    public Text FINOtx;
-    public Text FORBtx;
-    public Text Pricep1tx;
-    public Text Pricep2tx;
-    public Text pricep3tx;
-    public Text pricep4tx;
-    public Text pricep5tx;
-    public Text pricep6tx;
-    public Text pricep7tx;
-    public Text MARCKtx;
-    public Text FREDYtx;
-    public Text MAGNAtx;
-    public Text BIGTRUCKtx;
-    public Text pricep8tx;
-    public Text pricep9tx;
-    public Text pricep10tx;
-    public Text pricep11tx;
-    public Text pricep12tx;
-    public Text pricep13tx;
+    //public Text PICUPtx;
+    //public Text VENtx;    
+    //public Text COMBItx;
+    //public Text FURGONtx;
+    //public Text CARGOtx;
+    //public Text FINOtx;
+    //public Text FORBtx;
+    //public Text Pricep1tx;
+    //public Text Pricep2tx;
+    //public Text pricep3tx;
+    //public Text pricep4tx;
+    //public Text pricep5tx;
+    //public Text pricep6tx;
+    //public Text pricep7tx;
+    //public Text MARCKtx;
+    //public Text FREDYtx;
+    //public Text MAGNAtx;
+    //public Text BIGTRUCKtx;
+    //public Text pricep8tx;
+    //public Text pricep9tx;
+    //public Text pricep10tx;
+    //public Text pricep11tx;
+    //public Text pricep12tx;
+    //public Text pricep13tx;
 
     public Text NoCategory;
     public Text YHAvtosalon;
@@ -637,38 +637,38 @@ public class localization : MonoBehaviour
             btnNMBakiTx.text = "ПОНЯЛ";
             #endregion
             #region Bank
-            btnTakeMoneyTx.text = "ВЗЯТЬ ДЕНЬГИ В ДОЛГ";
+            btnTakeMoneyTx.text = "ВЗЯТЬ В ДОЛГ";
             btnReturnMoneyTx.text = "ВЕРНУТЬ ДОЛГ";
             BankInfoTx.text = "ТУТ ТЕБЕ НЕ ДАДУТ ИПОТЕКУ ИЛИ КРЕДИТ НА НОВУЮ ТАЧКУ. ТУТ ТЕБЕ ПОМОГУТ ВЫБРАТЬСЯ ИЗ ДОЛГОВ, ВГОНЯЯ В ДОЛГИ ;)\n\nЕСЛИ У ТЕБЯ ОТРИЦАТЕЛЬНЫЙ ИЛИ НУЛЕВОЙ БАЛАНС, ТО НАЖАТИЕМ НА КНОПКУ (ВЗЯТЬ ДЕНЬГИ В ДОЛГ), БАНК ПОДНИМЕТ ЕГО ДО 10.000R.\n\nВЕРНУТЬ НУЖНО РОВНО ТУ СУММУ, КОТОРУЮ ТЕБЕ ВЫДАЛ БАНК.\n\nПОКА У ТЕБЯ ЕСТЬ ДОЛГ ПЕРЕД БАНКОМ, БАНК БУДЕТ ЗАБИРАТЬ СВОЙ ПРОЦЕНТ ОТ КАЖДОЙ ПОЕЗДКИ";
             ProcentInfoTx.text = "ТАБЛИЦА ПРОЦЕНТОВ\n\nДО 14.999 R:\n10 %\n\nОТ 15.000 r ДО 24.999 r:\n20 %\n\nОТ 25.000 r:\n30 % ";
-            NMBankTx.text = "НЕДОСТАТОЧНО\nДЕНЕГ";
-            btnNMBankTx.text = "ПОНЯЛ";
+            //NMBankTx.text = "НЕДОСТАТОЧНО\nДЕНЕГ";
+            //btnNMBankTx.text = "ПОНЯЛ";
             #endregion
             #region Avtosalon
-            PICUPtx.text = "Старый и ржавый пикап. Медленно едет, мало берет груза, большой расход топлива и часто ломается, но для начала подойдет!";
-            VENtx.text = "Не мечта конечно, но своих денег стоит. Приятный на ходу и достаточно шустрый.";
-            COMBItx.text = "В сочетании с прицепом - хорошая грузоподъемность, плюс, большая максимальная скорость, плюс, маленький расход топлива и безупречная надежность делает этот автомобиль лучшим! Купи, не пожалеешь!";
-            FURGONtx.text = "Хорошая грузоподъемность делает этот автомобиль ценным в своем классе! ";
-            CARGOtx.text = "Быстрый и надежный грузовичок! Стоит твоих денег! Надо брать!";
-            FINOtx.text = "Хорошая грузоподъемность, хорошая надежность, приемлемый расход топлива. Да этот грузовик явно стоит твоих денег!";
-            FORBtx.text = "Старый и ржавый тягач. Ели едет, но и стоит не дорого. Отговаривать не буду... купи и попробуй.";
-            Pricep1tx.text = "Старый и ржавый прицеп. Всё лучше чем ничего.";
-            Pricep2tx.text = "Самый обычный прицеп для не большого автомобиля.";
-            pricep3tx.text = "Хороший прицеп. Наврядли найдешь лучше в этом классе.";
-            pricep4tx.text = "Всё-таки ты нашел лучше... поздравляю!";
-            pricep5tx.text = "Не плохой, не дорогой, не большой тандем. Подходит к многим авто в своем классе.";
-            pricep6tx.text = "Большой бортовой прицеп. Бывают и лучше, но это не точно.";
-            pricep7tx.text = "Старый и ржавый полуприцеп. Как говорят в этих краях - Купил FORB, купи и этот прицеп.";
-            MARCKtx.text = "Серьезный грузовик! И сам много берет и прицепов много поддерживает. Надежный и достойный!";
-            FREDYtx.text = "Такой же как MARCK только покрасивее, побольше и понадежнее. ";
-            MAGNAtx.text = "Хороший тягач. Подходит любой полуприцеп. Надежный, комфортный, быстрый";
-            BIGTRUCKtx.text = "Очень мощный и очень быстрый грузовик. ";
-            pricep8tx.text = "Не плохой полуприцеп. Подходик к любому тягачу.";
-            pricep9tx.text = "Красивый и вместительный! Я бы взял, но решать тебе!";
-            pricep10tx.text = "Хороший европейский полуприцеп. Плавный ход.";
-            pricep11tx.text = "Самый большой полуприцеп. Что тут думать!? Покупай!";
-            pricep12tx.text = "Вместительный тандем. ";
-            pricep13tx.text = "Лучший прицеп в этом классе.";
+            //PICUPtx.text = "Старый и ржавый пикап. Медленно едет, мало берет груза, большой расход топлива и часто ломается, но для начала подойдет!";
+            //VENtx.text = "Не мечта конечно, но своих денег стоит. Приятный на ходу и достаточно шустрый.";
+            //COMBItx.text = "В сочетании с прицепом - хорошая грузоподъемность, плюс, большая максимальная скорость, плюс, маленький расход топлива и безупречная надежность делает этот автомобиль лучшим! Купи, не пожалеешь!";
+            //FURGONtx.text = "Хорошая грузоподъемность делает этот автомобиль ценным в своем классе! ";
+            //CARGOtx.text = "Быстрый и надежный грузовичок! Стоит твоих денег! Надо брать!";
+            //FINOtx.text = "Хорошая грузоподъемность, хорошая надежность, приемлемый расход топлива. Да этот грузовик явно стоит твоих денег!";
+            //FORBtx.text = "Старый и ржавый тягач. Ели едет, но и стоит не дорого. Отговаривать не буду... купи и попробуй.";
+            //Pricep1tx.text = "Старый и ржавый прицеп. Всё лучше чем ничего.";
+            //Pricep2tx.text = "Самый обычный прицеп для не большого автомобиля.";
+            //pricep3tx.text = "Хороший прицеп. Наврядли найдешь лучше в этом классе.";
+            //pricep4tx.text = "Всё-таки ты нашел лучше... поздравляю!";
+            //pricep5tx.text = "Не плохой, не дорогой, не большой тандем. Подходит к многим авто в своем классе.";
+            //pricep6tx.text = "Большой бортовой прицеп. Бывают и лучше, но это не точно.";
+            //pricep7tx.text = "Старый и ржавый полуприцеп. Как говорят в этих краях - Купил FORB, купи и этот прицеп.";
+            //MARCKtx.text = "Серьезный грузовик! И сам много берет и прицепов много поддерживает. Надежный и достойный!";
+            //FREDYtx.text = "Такой же как MARCK только покрасивее, побольше и понадежнее. ";
+            //MAGNAtx.text = "Хороший тягач. Подходит любой полуприцеп. Надежный, комфортный, быстрый";
+            //BIGTRUCKtx.text = "Очень мощный и очень быстрый грузовик. ";
+            //pricep8tx.text = "Не плохой полуприцеп. Подходик к любому тягачу.";
+            //pricep9tx.text = "Красивый и вместительный! Я бы взял, но решать тебе!";
+            //pricep10tx.text = "Хороший европейский полуприцеп. Плавный ход.";
+            //pricep11tx.text = "Самый большой полуприцеп. Что тут думать!? Покупай!";
+            //pricep12tx.text = "Вместительный тандем. ";
+            //pricep13tx.text = "Лучший прицеп в этом классе.";
 
             NoCategory.text = "ОТКРОЙ КАТЕГОРИЮ";
             YHAvtosalon.text = "В ГАРАЖЕ";
@@ -678,10 +678,10 @@ public class localization : MonoBehaviour
             #endregion
             #region AZS
   
-            btnMetanTx.text = "ЗАПРАВИТЬ";
-            btnBenzinTx.text = "ЗАПРАВИТЬ";
-            btnGazTx.text = "ЗАПРАВИТЬ";
-            btnDtTx.text = "ЗАПРАВИТЬ";
+            //btnMetanTx.text = "ЗАПРАВИТЬ";
+            //btnBenzinTx.text = "ЗАПРАВИТЬ";
+            //btnGazTx.text = "ЗАПРАВИТЬ";
+            //btnDtTx.text = "ЗАПРАВИТЬ";
             #endregion
             #region DRIVER'S LICENSE            
             Bbuy.text = "ОТКРЫТЬ 5000R";
@@ -693,14 +693,14 @@ public class localization : MonoBehaviour
             Сopen.text = "РАЗРЕШЕННО";
 
             BEbuy.text = "ОТКРЫТЬ 1.000R";
-            BEclose.text = "ЗАПРЕЩЕННО";
-            BEopen.text = "РАЗРЕШЕННО";
+            //BEclose.text = "ЗАПРЕЩЕННО";
+            //BEopen.text = "РАЗРЕШЕННО";
 
             CEbuy.text = "ОТКРЫТЬ 50.000R";
             CEclose.text = "ЗАПРЕЩЕННО";
             CEopen.text = "РАЗРЕШЕННО";
 
-            NameTx.text = "ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ";
+            //NameTx.text = "ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ";
             NMDL.text = "НЕДОСТАТОЧНО\nДЕНЕГ";
             btnNMDL.text = "ПОНЯЛ";
             #endregion
@@ -971,30 +971,30 @@ public class localization : MonoBehaviour
             btnNMBankTx.text = "OK";
             #endregion
             #region Avtosalon
-            PICUPtx.text = "Old and rusty pickup truck. Drives slowly, takes little load, high fuel consumption and often breaks down, but for a start it will work!";
-            VENtx.text = "Not a dream, of course, but worth the money. Nice on the go and nimble.";
-            COMBItx.text = "In combination with a trailer - good carrying capacity, plus high top speed, plus low fuel consumption and impeccable reliability makes this car the best! Buy it, you won't regret it!";
-            FURGONtx.text = "Good payload makes this vehicle a valuable asset in its class!";
-            CARGOtx.text = "Fast and reliable truck! Worth your money! We must take!";
-            FINOtx.text = "Good lifting capacity, good reliability, acceptable fuel consumption. This truck is clearly worth your money!";
-            FORBtx.text = "Old and rusty tractor. Ate goes, but it's not expensive either. I will not dissuade ... buy and try.";
-            Pricep1tx.text = "Old and rusty trailer. Everything is better than nothing.";
-            Pricep2tx.text = "The most common trailer for a small car.";
-            pricep3tx.text = "Nice trailer. You can hardly find it better in this class.";
-            pricep4tx.text = "Not. This is the best trailer!";
-            pricep5tx.text = "Not bad, not expensive, not a big tandem. Suitable for many cars in its class.";
-            pricep6tx.text = "Large flatbed trailer. There are better ones, but this is not certain.";
-            pricep7tx.text = "An old and rusty semi-trailer. As they say in these parts - I bought FORB, buy this trailer too.";
-            MARCKtx.text = "Serious truck! And he takes a lot and supports a lot of trailers. Reliable and worthy!";
-            FREDYtx.text = "The same as MARCK only more beautiful, bigger and more reliable.";
-            MAGNAtx.text = "Good tractor. Any semi-trailer is suitable. Reliable, comfortable, fast";
-            BIGTRUCKtx.text = "A very powerful and very fast truck.";
-            pricep8tx.text = "Not a bad semi-trailer. Suitable for any tractor.";
-            pricep9tx.text = "Nice and roomy! I would take it, but it's up to you!";
-            pricep10tx.text = "Nice European semi-trailer. Smooth running.";
-            pricep11tx.text = "The largest semi-trailer. What is there to think !? Buy it!";
-            pricep12tx.text = "Roomy tandem. ";
-            pricep13tx.text = "The best trailer in this class.";
+            //PICUPtx.text = "Old and rusty pickup truck. Drives slowly, takes little load, high fuel consumption and often breaks down, but for a start it will work!";
+            //VENtx.text = "Not a dream, of course, but worth the money. Nice on the go and nimble.";
+            //COMBItx.text = "In combination with a trailer - good carrying capacity, plus high top speed, plus low fuel consumption and impeccable reliability makes this car the best! Buy it, you won't regret it!";
+            //FURGONtx.text = "Good payload makes this vehicle a valuable asset in its class!";
+            //CARGOtx.text = "Fast and reliable truck! Worth your money! We must take!";
+            //FINOtx.text = "Good lifting capacity, good reliability, acceptable fuel consumption. This truck is clearly worth your money!";
+            //FORBtx.text = "Old and rusty tractor. Ate goes, but it's not expensive either. I will not dissuade ... buy and try.";
+            //Pricep1tx.text = "Old and rusty trailer. Everything is better than nothing.";
+            //Pricep2tx.text = "The most common trailer for a small car.";
+            //pricep3tx.text = "Nice trailer. You can hardly find it better in this class.";
+            //pricep4tx.text = "Not. This is the best trailer!";
+            //pricep5tx.text = "Not bad, not expensive, not a big tandem. Suitable for many cars in its class.";
+            //pricep6tx.text = "Large flatbed trailer. There are better ones, but this is not certain.";
+            //pricep7tx.text = "An old and rusty semi-trailer. As they say in these parts - I bought FORB, buy this trailer too.";
+            //MARCKtx.text = "Serious truck! And he takes a lot and supports a lot of trailers. Reliable and worthy!";
+            //FREDYtx.text = "The same as MARCK only more beautiful, bigger and more reliable.";
+            //MAGNAtx.text = "Good tractor. Any semi-trailer is suitable. Reliable, comfortable, fast";
+            //BIGTRUCKtx.text = "A very powerful and very fast truck.";
+            //pricep8tx.text = "Not a bad semi-trailer. Suitable for any tractor.";
+            //pricep9tx.text = "Nice and roomy! I would take it, but it's up to you!";
+            //pricep10tx.text = "Nice European semi-trailer. Smooth running.";
+            //pricep11tx.text = "The largest semi-trailer. What is there to think !? Buy it!";
+            //pricep12tx.text = "Roomy tandem. ";
+            //pricep13tx.text = "The best trailer in this class.";
 
             NoCategory.text = "DISCOVER THE CATEGORY";
             YHAvtosalon.text = "IN THE GARAGE";

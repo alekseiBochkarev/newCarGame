@@ -16,10 +16,10 @@ public class Kupicar : MonoBehaviour {
 	public GameObject Not_XP;
 	public GameObject KASpanel;
 
-	public GameObject pnlPrcepList;
-	public GameObject pnlCharCar;
-	public Text PrcepList;
-	public Text CharCar;
+	//public GameObject pnlPrcepList;
+	//public GameObject pnlCharCar;
+	//public Text PrcepList;
+	//public Text CharCar;
 
 	[Header("panel vibor categorii v avtosalone")]
 	public GameObject Vibor;
@@ -92,7 +92,7 @@ public class Kupicar : MonoBehaviour {
 	public GameObject Pcar28;//авт5
 	public GameObject Pcar29;//авт6
 	public GameObject Pcar30;//авт7
-    public GameObject Pcar31;//прицеп легковой4
+	public GameObject Pcar31;//прицеп легковой4
 	public GameObject Pcar32;//KAS AMOF15
 
 	[Header("недостаточно денег")]
@@ -132,37 +132,37 @@ public class Kupicar : MonoBehaviour {
 	//close all panels
 	public void CloseAllpanelSalon () {
 		Mashini.SetActive (false);
-		Pcar1.SetActive (false);
-		Pcar2.SetActive (false);
-		Pcar3.SetActive (false);
-		Pcar4.SetActive (false);
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar8.SetActive (false);
-		Pcar9.SetActive (false);
-		Pcar10.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar13.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
-        Pcar31.SetActive(false);
+		Pcar1.SetActive(false);
+		Pcar2.SetActive(false);
+		Pcar3.SetActive(false);
+		Pcar4.SetActive(false);
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar8.SetActive(false);
+		Pcar9.SetActive(false);
+		Pcar10.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar13.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
+		Pcar31.SetActive(false);
 		Pcar32.SetActive(false);
 		BBuy.SetActive (false);
 		BBought.SetActive (false);
@@ -202,38 +202,38 @@ public class Kupicar : MonoBehaviour {
 		XP_panel.SetActive(false);
 		KASpanel.SetActive(false);
 		Vibor.SetActive (true);
-		pnlPrcepList.SetActive(false);
-		pnlCharCar.SetActive(false);
+		//pnlPrcepList.SetActive(false);
+		//pnlCharCar.SetActive(false);
 	}
 
 	public void OpenPnlCharCar()
 	{
-		pnlPrcepList.SetActive(true);
-		pnlCharCar.SetActive(true);
+		//pnlPrcepList.SetActive(true);
+		//pnlCharCar.SetActive(true);
 		if (Main.Language == 1)
 		{
-			PrcepList.text = "СОВМЕСТИМ С ПРИЦЕПАМИ:";
-			CharCar.text = "МАКС.СКОРОСТЬ\nРАСХ ТОПЛ\nОБЪЕМ БАКА\nГРУЗОПОДЪЕМНОСТЬ";
+			//PrcepList.text = "СОВМЕСТИМ С ПРИЦЕПАМИ:";
+			//CharCar.text = "МАКС.СКОРОСТЬ\nРАСХ ТОПЛ\nОБЪЕМ БАКА\nГРУЗОПОДЪЕМНОСТЬ";
 		}
 		else
 		{
-			PrcepList.text = "COMPATIBLE WITH TRAILERS:";
-			CharCar.text = "MAX SPEED\nFUEL CONSUMPTION\nVOLUME OF THE TANK\nLOAD CAPACITY";
+			//PrcepList.text = "COMPATIBLE WITH TRAILERS:";
+			//CharCar.text = "MAX SPEED\nFUEL CONSUMPTION\nVOLUME OF THE TANK\nLOAD CAPACITY";
 		}
 	}
 	public void OpenPnlCharPricep()
 	{
-		pnlPrcepList.SetActive(true);
-		pnlCharCar.SetActive(true);
+		//pnlPrcepList.SetActive(true);
+		//pnlCharCar.SetActive(true);
 		if (Main.Language == 1)
 		{
-			PrcepList.text = "СОВМЕСТИМ С АВТОМОБИЛЯМИ:";
-			CharCar.text = "ГРУЗОПОДЪЕМНОСТЬ";
+			//PrcepList.text = "СОВМЕСТИМ С АВТОМОБИЛЯМИ:";
+			//CharCar.text = "ГРУЗОПОДЪЕМНОСТЬ";
 		}
 		else
 		{
-			PrcepList.text = "COMPATIBLE WITH CARS:";
-			CharCar.text = "LOADING CAPACITY";
+			//PrcepList.text = "COMPATIBLE WITH CARS:";
+			//CharCar.text = "LOADING CAPACITY";
 		}
 	}
 	//функции для кнопок категорий авто
@@ -291,7 +291,7 @@ public class Kupicar : MonoBehaviour {
 		Car2.SetActive (true);
 		Car3.SetActive (true);
 		Car4.SetActive (true);
-		Pcar1.SetActive (true);
+		Pcar1.SetActive(true);
 		OpenPnlCharCar();
 		carname = "car1";
 		price = Main.PriceCar1;
@@ -320,7 +320,7 @@ public class Kupicar : MonoBehaviour {
 		Car15.SetActive (true);
 		Car16.SetActive (true);
 		Car17.SetActive (true);
-		Pcar5.SetActive (true);
+		Pcar5.SetActive(true);
 		OpenPnlCharCar();
 		carname = "car5";
 		price = Main.PriceCar5;
@@ -349,7 +349,7 @@ public class Kupicar : MonoBehaviour {
 		Car28.SetActive (true);
 		Car29.SetActive (true);
 		Car30.SetActive (true);
-		Pcar24.SetActive (true);
+		Pcar24.SetActive(true);
 		carname = "car24";
 		if (Main.Dctg > 0) {
 			if (Main.ActiveCarclimber452.Equals ("true")) {
@@ -372,7 +372,7 @@ public class Kupicar : MonoBehaviour {
 		Car9.SetActive (true);
 		Car10.SetActive (true);
         Car31.SetActive(true);
-        Pcar8.SetActive (true);
+		Pcar8.SetActive(true);
 		OpenPnlCharPricep();
 		carname = "car8";
 		price = Main.PriceCar8;
@@ -402,7 +402,7 @@ public class Kupicar : MonoBehaviour {
 		Car21.SetActive (true);
 		Car22.SetActive (true);
 		Car23.SetActive (true);
-		Pcar11.SetActive (true);
+		Pcar11.SetActive(true);
 		OpenPnlCharPricep();
 		carname = "car11";
 		price = Main.PriceCar11;
@@ -425,10 +425,10 @@ public class Kupicar : MonoBehaviour {
 	//функции для выбора панели с машиной (13 штук) - с учетом новых грузовиков 23
 	//с учетом автобусов 30
 	public void ShowCar1 () {
-		Pcar1.SetActive (true);
-		Pcar2.SetActive (false);
-		Pcar3.SetActive (false);
-		Pcar4.SetActive (false);		
+		Pcar1.SetActive(true);
+		Pcar2.SetActive(false);
+		Pcar3.SetActive(false);
+		Pcar4.SetActive(false);
 		carname = "car1";
 		price = Main.PriceCar1;
 		if (Main.Bctg > 0) {
@@ -447,10 +447,10 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar2 () {
-		Pcar2.SetActive (true);
-		Pcar1.SetActive (false);
-		Pcar3.SetActive (false);
-		Pcar4.SetActive (false);		
+		Pcar2.SetActive(true);
+		Pcar1.SetActive(false);
+		Pcar3.SetActive(false);
+		Pcar4.SetActive(false);
 		carname = "car2";
 		price = Main.PriceCar2;
 		if (Main.Bctg > 0) {
@@ -470,10 +470,10 @@ public class Kupicar : MonoBehaviour {
 
 
     public void ShowCar3() {
-        Pcar3.SetActive(true);
-        Pcar2.SetActive(false);
-        Pcar1.SetActive(false);
-        Pcar4.SetActive(false);		
+		Pcar3.SetActive(true);
+		Pcar2.SetActive(false);
+		Pcar1.SetActive(false);
+		Pcar4.SetActive(false);
 		carname = "car3";
         price = Main.PriceCar3;
         if (Main.Bctg > 0) {
@@ -493,10 +493,10 @@ public class Kupicar : MonoBehaviour {
     }
 
 	public void ShowCar4 () {
-		Pcar4.SetActive (true);
-		Pcar2.SetActive (false);
-		Pcar3.SetActive (false);
-		Pcar1.SetActive (false);		
+		Pcar4.SetActive(true);
+		Pcar2.SetActive(false);
+		Pcar3.SetActive(false);
+		Pcar1.SetActive(false);
 		carname = "car4";
 		price = Main.PriceCar4;
 		if (Main.Bctg > 0) {
@@ -515,13 +515,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar5 () {
-		Pcar5.SetActive (true);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);		
+		Pcar5.SetActive(true);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
 		carname = "car5";
 		price = Main.PriceCar5;
 		if (Main.Cctg > 0) {
@@ -540,13 +540,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar6 () {
-		Pcar6.SetActive (true);
-		Pcar5.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);		
+		Pcar6.SetActive(true);
+		Pcar5.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
 		carname = "car6";
 		price = Main.PriceCar6;
 		if (Main.Cctg > 0) {
@@ -565,13 +565,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar7 () {
-		Pcar7.SetActive (true);
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);		
+		Pcar7.SetActive(true);
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
 		carname = "car7";
 		price = Main.PriceCar7;
 		if (Main.Cctg > 0) {
@@ -590,10 +590,10 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar8 () {
-		Pcar8.SetActive (true);
-		Pcar9.SetActive (false);
-		Pcar10.SetActive (false);
-        Pcar31.SetActive(false);		
+		Pcar8.SetActive(true);
+		Pcar9.SetActive(false);
+		Pcar10.SetActive(false);
+		Pcar31.SetActive(false);
 		carname = "car8";
 		price = Main.PriceCar8;
 		if (Main.Bectg > 0) {
@@ -612,10 +612,10 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar9 () {
-		Pcar9.SetActive (true);
-		Pcar8.SetActive (false);
-		Pcar10.SetActive (false);
-        Pcar31.SetActive(false);		
+		Pcar9.SetActive(true);
+		Pcar8.SetActive(false);
+		Pcar10.SetActive(false);
+		Pcar31.SetActive(false);
 		carname = "car9";
 		price = Main.PriceCar9;
 		if (Main.Bectg > 0) {
@@ -634,10 +634,10 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar10 () {
-		Pcar10.SetActive (true);
-		Pcar8.SetActive (false);
-		Pcar9.SetActive (false);
-        Pcar31.SetActive(false);		
+		Pcar10.SetActive(true);
+		Pcar8.SetActive(false);
+		Pcar9.SetActive(false);
+		Pcar31.SetActive(false);
 		carname = "car10";
 		price = Main.PriceCar10;
 		if (Main.Bectg > 0) {
@@ -656,10 +656,10 @@ public class Kupicar : MonoBehaviour {
 	}
 
     public void ShowCar31() {
-        Pcar31.SetActive(true);
-        Pcar10.SetActive(false);
-        Pcar8.SetActive(false);
-        Pcar9.SetActive(false);		
+		Pcar31.SetActive(true);
+		Pcar10.SetActive(false);
+		Pcar8.SetActive(false);
+		Pcar9.SetActive(false);
 		carname = "car31";
         price = Main.PricePr13;
         if (Main.Bectg > 0) {
@@ -678,15 +678,15 @@ public class Kupicar : MonoBehaviour {
     }
 
     public void ShowCar11 () {
-		Pcar11.SetActive (true);
-		Pcar12.SetActive (false);
-		Pcar13.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar11.SetActive(true);
+		Pcar12.SetActive(false);
+		Pcar13.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car11";
 		price = Main.PriceCar11;
 		if (Main.Cectg > 0) {
@@ -705,15 +705,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar12 () {
-		Pcar12.SetActive (true);
-		Pcar11.SetActive (false);
-		Pcar13.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar12.SetActive(true);
+		Pcar11.SetActive(false);
+		Pcar13.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car12";
 		price = Main.PriceCar12;
 		if (Main.Cectg > 0) {
@@ -732,15 +732,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar13 () {
-		Pcar13.SetActive (true);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(true);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car13";
 		price = Main.PriceCar13;
 		if (Main.Cectg > 0) {
@@ -759,13 +759,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar14 () { //maz1
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (true);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);		
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(true);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
 		carname = "car14";
 		price = Main.PriceCarVIS500;
 		if (Main.Cctg > 0) {
@@ -784,13 +784,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar15 () { //maz 2
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (true);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (false);		
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(true);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(false);
 		carname = "car15";
 		price = Main.PriceCarVIS516;
 		if (Main.Cctg > 0) {
@@ -809,13 +809,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar16 () { //maz 3
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (true);
-		Pcar17.SetActive (false);		
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(true);
+		Pcar17.SetActive(false);
 		carname = "car16";
 		price = Main.PriceCarVIS504;
 		if (Main.Cctg > 0) {
@@ -834,13 +834,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar17 () { // maz 4
-		Pcar5.SetActive (false);
-		Pcar6.SetActive (false);
-		Pcar7.SetActive (false);
-		Pcar14.SetActive (false);
-		Pcar15.SetActive (false);
-		Pcar16.SetActive (false);
-		Pcar17.SetActive (true);		
+		Pcar5.SetActive(false);
+		Pcar6.SetActive(false);
+		Pcar7.SetActive(false);
+		Pcar14.SetActive(false);
+		Pcar15.SetActive(false);
+		Pcar16.SetActive(false);
+		Pcar17.SetActive(true);
 		carname = "car17";
 		price = Main.PriceCarVIS515;
 		if (Main.Cctg > 0) {
@@ -859,15 +859,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar18 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (true);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(true);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car18";
 		price = Main.PricePr7;
 		if (Main.Cectg > 0) {
@@ -886,15 +886,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar19 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (true);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(true);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car19";
 		price = Main.PricePr8;
 		if (Main.Cectg > 0) {
@@ -913,15 +913,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar20 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (true);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(true);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car20";
 		price = Main.PricePr9;
 		if (Main.Cectg > 0) {
@@ -940,15 +940,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar21 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (true);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(true);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(false);
 		carname = "car21";
 		price = Main.PricePr10;
 		if (Main.Cectg > 0) {
@@ -967,15 +967,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar22 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (true);
-		Pcar23.SetActive (false);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(true);
+		Pcar23.SetActive(false);
 		carname = "car22";
 		price = Main.PricePr11;
 		if (Main.Cectg > 0) {
@@ -994,15 +994,15 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar23 () {
-		Pcar13.SetActive (false);
-		Pcar11.SetActive (false);
-		Pcar12.SetActive (false);
-		Pcar18.SetActive (false);
-		Pcar19.SetActive (false);
-		Pcar20.SetActive (false);
-		Pcar21.SetActive (false);
-		Pcar22.SetActive (false);
-		Pcar23.SetActive (true);
+		Pcar13.SetActive(false);
+		Pcar11.SetActive(false);
+		Pcar12.SetActive(false);
+		Pcar18.SetActive(false);
+		Pcar19.SetActive(false);
+		Pcar20.SetActive(false);
+		Pcar21.SetActive(false);
+		Pcar22.SetActive(false);
+		Pcar23.SetActive(true);
 		carname = "car23";
 		price = Main.PricePr12;
 		if (Main.Cectg > 0) {
@@ -1021,13 +1021,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar24 () { // avtobus 1 climber452
-		Pcar24.SetActive (true);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(true);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
 		carname = "car24";
 		price = Main.PriceCarclimber452;
 		if (Main.Dctg > 0) {
@@ -1046,13 +1046,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar25 () { // avtobus 2 Harker322
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (true);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(true);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
 		carname = "car25";
 		price = Main.PriceCarHarker322;
 		if (Main.Dctg > 0) {
@@ -1071,13 +1071,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar26 () { // avtobus 3 zac3201
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (true);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(true);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
 		carname = "car26";
 		price = Main.PriceCarzac3201;
 		if (Main.Dctg > 0) {
@@ -1096,13 +1096,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar27 () { // avtobus 4 Kzac685
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (true);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(true);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
 		carname = "car27";
 		price = Main.PriceCarKzac685;
 		if (Main.Dctg > 0) {
@@ -1121,13 +1121,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar28 () { // avtobus 5 zac3205
- 		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (true);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(true);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(false);
 		carname = "car28";
 		price = Main.PriceCarzac3205;
 		if (Main.Dctg > 0) {
@@ -1146,13 +1146,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar29 () { // avtobus 6 liaz
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (true);
-		Pcar30.SetActive (false);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(true);
+		Pcar30.SetActive(false);
 		carname = "car29";
 		price = Main.PriceCarliaz;
 		if (Main.Dctg > 0) {
@@ -1171,13 +1171,13 @@ public class Kupicar : MonoBehaviour {
 	}
 
 	public void ShowCar30 () { // avtobus 7 ikarus
-		Pcar24.SetActive (false);
-		Pcar25.SetActive (false);
-		Pcar26.SetActive (false);
-		Pcar27.SetActive (false);
-		Pcar28.SetActive (false);
-		Pcar29.SetActive (false);
-		Pcar30.SetActive (true);
+		Pcar24.SetActive(false);
+		Pcar25.SetActive(false);
+		Pcar26.SetActive(false);
+		Pcar27.SetActive(false);
+		Pcar28.SetActive(false);
+		Pcar29.SetActive(false);
+		Pcar30.SetActive(true);
 		carname = "car30";
 		price = Main.PriceCarikarus;
 		if (Main.Dctg > 0) {
@@ -1196,8 +1196,8 @@ public class Kupicar : MonoBehaviour {
 	}
 	// KAS AMOF15
 	public void ShowCar32()
-	{ 
-		Pcar32.SetActive(true);		
+	{
+		Pcar32.SetActive(true);
 		carname = "car32";
 		price = Main.PriceCarAMOF15;
 		XP_panel.SetActive(true);

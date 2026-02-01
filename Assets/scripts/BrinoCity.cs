@@ -65,10 +65,16 @@ public class BrinoCity : MonoBehaviour
 		btnMusicOn.SetActive(true);
 		Main.Music += 1;
 	}
-	public void OpenExitPanel() {
+	public void OpenExitPanel() 
+	{
+		CloseExitPanel();
 		click.Play();
-		ExitPanel.SetActive(true); }
-	public void CloseExitPanel() { ExitPanel.SetActive(false); }
+		ExitPanel.SetActive(true); 
+	}
+	public void CloseExitPanel() 
+	{ 
+		ExitPanel.SetActive(false); 
+	}
 	public void QuitGame () {
 		Application.Quit ();
 	}
@@ -165,7 +171,18 @@ public class BrinoCity : MonoBehaviour
 		carnumber = Main.CarNumber;
 		Main.CargoCondition = 0;
 	}
-	public void ShowAZS () {
+
+	public void CloseAllPnl()
+	{
+		AZS.SetActive (false);
+		Avtoshk.SetActive (false);
+		Bank.SetActive (false);
+		ExitPanel.SetActive (false);
+	}
+
+	public void ShowAZS () 
+	{
+		CloseAllPnl();
 		click.Play();
 		AZS.SetActive (true);
 	}
@@ -173,13 +190,16 @@ public class BrinoCity : MonoBehaviour
 		click.Play();
 		AvtoServise.SetActive (true);
 	}
-	public void ShowAvtoshkola () {
-		click.Play();
+	public void ShowAvtoshkola () 
+	{
+        CloseAllPnl();
+        click.Play();
 		Avtoshk.SetActive (true);
 	}
 	public void ShowBank()
 	{
-		click.Play();
+        CloseAllPnl();
+        click.Play();
 		Bank.SetActive(true);
 	}
 	public void CloseBank()

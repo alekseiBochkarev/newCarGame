@@ -30,27 +30,51 @@ public class Azsscript : MonoBehaviour {
 
 	public GameObject pnlCafe;
 	public GameObject insideAZS;
+	public GameObject Zanaves;
+	public Animator anim;
+	public AudioSource door, pic;
 
 
 
     public void OpenPnlCafe()
 	{
-		pnlCafe.SetActive(true);
+        pic.Play();
+        pnlCafe.SetActive(true);
 	}
 
     public void ClosePnlCafe()
     {
+        pic.Play();
         pnlCafe.SetActive(false);
     }
 
     public void OpenInsideAZS()
     {
+        pic.Play();
         insideAZS.SetActive(true);
     }
 
     public void CloseInsideAZS()
     {
+		pic.Play();
         insideAZS.SetActive(false);
+    }
+
+	public void OutOfNeed()
+	{
+		door.Play();
+        anim.SetTrigger("outOfNeed");
+        Zanaves.SetActive(true);
+        StartCoroutine(TimeOutOfNeed());
+    }
+
+    IEnumerator TimeOutOfNeed()
+    {
+        yield return new WaitForSeconds(15f);
+
+        door.Play();
+        anim.SetTrigger("outOfNeed");        
+        Zanaves.SetActive(false);
     }
 
     public void SetNewParams () {
@@ -902,7 +926,8 @@ public class Azsscript : MonoBehaviour {
 
 	public void CloseTerminal () 
 	{
-		litri = 0;
+        pic.Play();
+        litri = 0;
 		dengi = 0;
 		insideAZS.SetActive (true);
 	}
