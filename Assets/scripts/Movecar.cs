@@ -85,9 +85,9 @@ public class Movecar : MonoBehaviour {
 			// Применяем установленные запчасти
 			_vehicle.ApplyInstalledParts();
 
-			// Спавним машину
-			GameObject carInstance = Instantiate(data.vehiclePrefab, startpos, Quaternion.identity);
-			target = carInstance.transform;
+            // Спавним машину
+            _prefcarclon = Instantiate(data.vehiclePrefab, startpos, Quaternion.identity);
+			target = _prefcarclon.transform;
 
 			// Можно передать VehicleRuntime в другие компоненты, если нужно
 		}
