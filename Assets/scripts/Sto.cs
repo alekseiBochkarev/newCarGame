@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Cars;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +17,7 @@ public class Sto : MonoBehaviour {
 
 	public float fuel;
 	public float carrying;
-	public float maxspeed;
+	public float maxSpeed;
 	public float acceleration;
 	public float brakeForce;
 	public float damage;
@@ -24,8 +25,8 @@ public class Sto : MonoBehaviour {
 	public float motorResMax;
 	public float kolodkiResMax;
 
-	public float maxfuel;
-	public float maxacceleration;
+	public float maxFuel;
+	public float maxAcceleration;
 	public float maxbrakeForce;
 	public float maxdamage;
 
@@ -95,12 +96,21 @@ public class Sto : MonoBehaviour {
 	[Header("панели моторов и описаний")]
 	public GameObject PMot1, PMot2, PMot3, PMot4, PMot5, PMot6, PMot7, PMot8, PMot9, PMot10, PMot11, PMot12, PMot13, PMot14, PMot15, PMot16, PMot17, PMot18, PMot19, PMot20, PMot21, PMot22, PMot23, PMot24, PMot25, PMot26, PMot27, PMot28, PMot29, PMot30, PMot31, PMot32, PMot33, PMot34, PMot35, PMot36;
 
+	private VehicleDatabase vehicleDatabase;
 	//bak - fuel
 	//ressori - carring - 2
 	//kolodki - brakeforce+kolodkires - 2
-	//motor - damage+maxspeed+accelerator+toplivo - 2
+	//motor - damage+maxSpeed+accelerator+toplivo - 2
 
 	void Start () {
+		Debug.Log("Объект активирован!");
+		
+		vehicleDatabase = VehicleDatabaseHolder.Instance.vehicleDatabase;
+		if (vehicleDatabase == null)
+		{
+			Debug.LogError("VehicleDatabase не найден в Movecar!");
+			return;
+		}
 		Updater ();
 	}
 
@@ -878,7 +888,7 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 500)
 						{
 							Main.Money -= 500;
@@ -897,7 +907,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
@@ -913,10 +923,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 3000)
 						{
 							Main.Money -= 3000;
@@ -935,7 +945,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 7000)
 						{
 							Main.Money -= 7000;
@@ -1150,7 +1160,7 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 700)
 						{
 							Main.Money -= 700;
@@ -1169,7 +1179,7 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2500)
 						{
 							Main.Money -= 2500;
@@ -1185,10 +1195,10 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+            case 51:
+            case 52:
+            case 53:
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
@@ -1207,7 +1217,7 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 9000)
 						{
 							Main.Money -= 9000;
@@ -1807,32 +1817,32 @@ public void BuyNewKol () {
 		case 8:
 		case 9:
 		case 10:
-            case 54:
-                NBak1.SetActive (true);
+		case 54:
+			NBak1.SetActive (true);
 			NBak2.SetActive (true);
 			break;
 		case 2:
 		case 11:
 		case 12:
 		case 13:
-            case 55:
-                NBak3.SetActive (true);
+		case 55:
+			NBak3.SetActive (true);
 			NBak4.SetActive (true);
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                NBak5.SetActive (true);
+		case 50:
+		case 51:
+		case 52:
+		case 53:
+			NBak5.SetActive (true);
 			NBak6.SetActive (true);
 			break;
 		case 4:
 		case 14:
 		case 15:
 		case 16:
-            case 56:
-                NBak7.SetActive (true);
+		case 56:
+			NBak7.SetActive (true);
 			NBak8.SetActive (true);
 			break;
 		case 5:
@@ -2449,12 +2459,12 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
+			case 54:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
-							maxfuel = 90f;
-							fuel = maxfuel;
+							maxFuel = 90f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2466,12 +2476,12 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
-							maxfuel = 80f;
-							fuel = maxfuel;
+							maxFuel = 80f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2480,15 +2490,15 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 1000)
 						{
 							Main.Money -= 1000;
-							maxfuel = 120f;
-							fuel = maxfuel;
+							maxFuel = 120f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2500,12 +2510,12 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 150f;
-							fuel = maxfuel;
+							maxFuel = 150f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2519,8 +2529,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 170f;
-							fuel = maxfuel;
+							maxFuel = 170f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2534,8 +2544,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
-							maxfuel = 250f;
-							fuel = maxfuel;
+							maxFuel = 250f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2549,8 +2559,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 200f;
-							fuel = maxfuel;
+							maxFuel = 200f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2566,8 +2576,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 7000)
 						{
 							Main.Money -= 7000;
-							maxfuel = 550f;
-							fuel = maxfuel;
+							maxFuel = 550f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2583,8 +2593,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 7000)
 						{
 							Main.Money -= 7000;
-							maxfuel = 600f;
-							fuel = maxfuel;
+							maxFuel = 600f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2601,8 +2611,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 20000)
 						{
 							Main.Money -= 20000;
-							maxfuel = 850f;
-							fuel = maxfuel;
+							maxFuel = 850f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2617,8 +2627,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 20000)
 						{
 							Main.Money -= 20000;
-							maxfuel = 1350f;
-							fuel = maxfuel;
+							maxFuel = 1350f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2628,45 +2638,45 @@ public void BuyNewKol () {
 				break;
 			case 43:
 				Main.Money -= 2000;
-				maxfuel = 80f;
-				fuel = maxfuel;
+				maxFuel = 80f;
+				fuel = maxFuel;
 				break;
 			case 44:
 				Main.Money -= 5000;
-				maxfuel = 100f;
-				fuel = maxfuel;
+				maxFuel = 100f;
+				fuel = maxFuel;
 				break;
 			case 45:
 				Main.Money -= 15000;
-				maxfuel = 150f;
-				fuel = maxfuel;
+				maxFuel = 150f;
+				fuel = maxFuel;
 				break;
 			case 46:
 				Main.Money -= 15000;
-				maxfuel = 150f;
-				fuel = maxfuel;
+				maxFuel = 150f;
+				fuel = maxFuel;
 				break;
 			case 47:
 				Main.Money -= 15000;
-				maxfuel = 150f;
-				fuel = maxfuel;
+				maxFuel = 150f;
+				fuel = maxFuel;
 				break;
 			case 48:
 				Main.Money -= 40000;
-				maxfuel = 400f;
-				fuel = maxfuel;
+				maxFuel = 400f;
+				fuel = maxFuel;
 				break;
 			case 49:
 				Main.Money -= 40000;
-				maxfuel = 400f;
-				fuel = maxfuel;
+				maxFuel = 400f;
+				fuel = maxFuel;
 				break;
 			case 57:
 				if (Main.Money >= 1000)
 				{
 					Main.Money -= 1000;
-					maxfuel = 90f;
-					fuel = maxfuel;
+					maxFuel = 90f;
+					fuel = maxFuel;
 				}
 				else
 				{
@@ -2687,8 +2697,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 120f;
-							fuel = maxfuel;
+							maxFuel = 120f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2700,12 +2710,12 @@ public void BuyNewKol () {
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
+			case 55:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 110f;
-							fuel = maxfuel;
+							maxFuel = 110f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2714,15 +2724,15 @@ public void BuyNewKol () {
 						}
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
+			case 50:
+			case 51:
+			case 52:
+			case 53:
 						if (Main.Money >= 2000)
 						{
 							Main.Money -= 2000;
-							maxfuel = 150f;
-							fuel = maxfuel;
+							maxFuel = 150f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2734,12 +2744,12 @@ public void BuyNewKol () {
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
-							maxfuel = 200f;
-							fuel = maxfuel;
+							maxFuel = 200f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2753,8 +2763,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 5000)
 						{
 							Main.Money -= 5000;
-							maxfuel = 220f;
-							fuel = maxfuel;
+							maxFuel = 220f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2768,8 +2778,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 10000)
 						{
 							Main.Money -= 10000;
-							maxfuel = 300f;
-							fuel = maxfuel;
+							maxFuel = 300f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2783,8 +2793,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 10000)
 						{
 							Main.Money -= 10000;
-							maxfuel = 300f;
-							fuel = maxfuel;
+							maxFuel = 300f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2800,8 +2810,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 20000)
 						{
 							Main.Money -= 20000;
-							maxfuel = 700f;
-							fuel = maxfuel;
+							maxFuel = 700f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2817,8 +2827,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 20000)
 						{
 							Main.Money -= 20000;
-							maxfuel = 750f;
-							fuel = maxfuel;
+							maxFuel = 750f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2835,8 +2845,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 35000)
 						{
 							Main.Money -= 35000;
-							maxfuel = 1000f;
-							fuel = maxfuel;
+							maxFuel = 1000f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2851,8 +2861,8 @@ public void BuyNewKol () {
 						if (Main.Money >= 35000)
 						{
 							Main.Money -= 35000;
-							maxfuel = 1500f;
-							fuel = maxfuel;
+							maxFuel = 1500f;
+							fuel = maxFuel;
 						}
 						else {
 							NotM++;
@@ -2862,45 +2872,45 @@ public void BuyNewKol () {
 				break;
 			case 43:
 				Main.Money -= 5000;
-				maxfuel = 100f;
-				fuel = maxfuel;
+				maxFuel = 100f;
+				fuel = maxFuel;
 				break;
 			case 44:
 				Main.Money -= 10000;
-				maxfuel = 120f;
-				fuel = maxfuel;
+				maxFuel = 120f;
+				fuel = maxFuel;
 				break;
 			case 45:
 				Main.Money -= 20000;
-				maxfuel = 200f;
-				fuel = maxfuel;
+				maxFuel = 200f;
+				fuel = maxFuel;
 				break;
 			case 46:
 				Main.Money -= 20000;
-				maxfuel = 200f;
-				fuel = maxfuel;
+				maxFuel = 200f;
+				fuel = maxFuel;
 				break;
 			case 47:
 				Main.Money -= 20000;
-				maxfuel = 200f;
-				fuel = maxfuel;
+				maxFuel = 200f;
+				fuel = maxFuel;
 				break;
 			case 48:
 				Main.Money -= 50000;
-				maxfuel = 500f;
-				fuel = maxfuel;
+				maxFuel = 500f;
+				fuel = maxFuel;
 				break;
 			case 49:
 				Main.Money -= 50000;
-				maxfuel = 500f;
-				fuel = maxfuel;
+				maxFuel = 500f;
+				fuel = maxFuel;
 				break;
 			case 57:
 				if (Main.Money >= 2000)
 				{
 					Main.Money -= 2000;
-					maxfuel = 120f;
-					fuel = maxfuel;
+					maxFuel = 120f;
+					fuel = maxFuel;
 				}
 				else
 				{
@@ -3019,32 +3029,32 @@ public void BuyNewKol () {
 		case 8:
 		case 9:
 		case 10:
-            case 54:
-                NRes1.SetActive (true);
+		case 54:
+			NRes1.SetActive (true);
 			NRes2.SetActive (true);
 			break;
 		case 2:
 		case 11:
 		case 12:
 		case 13:
-            case 55:
-                NRes3.SetActive (true);
+		case 55:
+			NRes3.SetActive (true);
 			NRes4.SetActive (true);
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                NRes5.SetActive (true);
+		case 50:
+		case 51:
+		case 52:
+		case 53:
+			NRes5.SetActive (true);
 			NRes6.SetActive (true);
 			break;
 		case 4:
 		case 14:
 		case 15:
 		case 16:
-            case 56:
-                NRes7.SetActive (true);
+		case 56:
+			NRes7.SetActive (true);
 			NRes8.SetActive (true);
 			break;
 		case 5:
@@ -3446,31 +3456,31 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
-                        Main.Money -= 1000;
+			case 54:
+				Main.Money -= 1000;
 				carrying = 0.8f;
 				break;
 			case 2:
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
-                        Main.Money -= 2000;
+			case 55:
+				Main.Money -= 2000;
 				carrying = 1.1f;
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
-                        Main.Money -= 5000;
+			case 50:
+			case 51:
+			case 52:
+			case 53:
+				Main.Money -= 5000;
 				carrying = 2.5f;
 				break;
 			case 4:
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
                         Main.Money -= 5000;
 				carrying = 2f;
 				break;
@@ -3532,31 +3542,31 @@ public void BuyNewKol () {
 			case 8:
 			case 9:
 			case 10:
-                    case 54:
-                        Main.Money -= 2000;
+			case 54:
+				Main.Money -= 2000;
 				carrying = 1f;
 				break;
 			case 2:
 			case 11:
 			case 12:
 			case 13:
-                    case 55:
-                        Main.Money -= 5000;
+			case 55:
+				Main.Money -= 5000;
 				carrying = 1.5f;
 				break;
 			case 3:
-                    case 50:
-                    case 51:
-                    case 52:
-                    case 53:
-                        Main.Money -= 10000;
+			case 50:
+			case 51:
+			case 52:
+			case 53:
+				Main.Money -= 10000;
 				carrying = 3f;
 				break;
 			case 4:
 			case 14:
 			case 15:
 			case 16:
-                    case 56:
+			case 56:
                         Main.Money -= 10000;
 				carrying = 2.5f;
 				break;
@@ -4459,9 +4469,9 @@ public void BuyNewKol () {
 			maxdamage = 8;
 			damage = maxdamage;
 			toplivo = "B";
-			maxspeed = -1200f;
-			maxacceleration = 220f;
-			acceleration = maxacceleration;
+			maxSpeed = -1200f;
+			maxAcceleration = 220f;
+			acceleration = maxAcceleration;
 			motorResMax = 5000f;
 			motorResCurr = motorResMax;
 				}
@@ -4478,9 +4488,9 @@ public void BuyNewKol () {
 					maxdamage = 7;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1400f;
-					maxacceleration = 320f;
-					acceleration = maxacceleration;
+					maxSpeed = -1400f;
+					maxAcceleration = 320f;
+					acceleration = maxAcceleration;
 					motorResMax = 8000f;
 					motorResCurr = motorResMax;
 				}
@@ -4498,9 +4508,9 @@ public void BuyNewKol () {
 					maxdamage = 10;
 					damage = maxdamage;
 					toplivo = "G";
-					maxspeed = -1600f;
-					maxacceleration = 280f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 280f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4517,9 +4527,9 @@ public void BuyNewKol () {
 					maxdamage = 15;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1600f;
-					maxacceleration = 280f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 280f;
+					acceleration = maxAcceleration;
 					motorResMax = 6000f;
 					motorResCurr = motorResMax;
 				}
@@ -4537,9 +4547,9 @@ public void BuyNewKol () {
 					maxdamage = 14;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -2000f;
-					maxacceleration = 360f;
-					acceleration = maxacceleration;
+					maxSpeed = -2000f;
+					maxAcceleration = 360f;
+					acceleration = maxAcceleration;
 					motorResMax = 7000f;
 					motorResCurr = motorResMax;
 				}
@@ -4556,9 +4566,9 @@ public void BuyNewKol () {
 					maxdamage = 20;
 					damage = maxdamage;
 					toplivo = "G";
-					maxspeed = -1800f;
-					maxacceleration = 320f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 320f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4575,9 +4585,9 @@ public void BuyNewKol () {
 					maxdamage = 12;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -2400f;
-					maxacceleration = 600f;
-					acceleration = maxacceleration;
+					maxSpeed = -2400f;
+					maxAcceleration = 600f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4594,9 +4604,9 @@ public void BuyNewKol () {
 					maxdamage = 10;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -2800f;
-					maxacceleration = 700f;
-					acceleration = maxacceleration;
+					maxSpeed = -2800f;
+					maxAcceleration = 700f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4613,9 +4623,9 @@ public void BuyNewKol () {
 					maxdamage = 17;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -2600f;
-					maxacceleration = 550f;
-					acceleration = maxacceleration;
+					maxSpeed = -2600f;
+					maxAcceleration = 550f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4632,9 +4642,9 @@ public void BuyNewKol () {
 					maxdamage = 25;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1200f;
-					maxacceleration = 220f;
-					acceleration = maxacceleration;
+					maxSpeed = -1200f;
+					maxAcceleration = 220f;
+					acceleration = maxAcceleration;
 					motorResMax = 5000f;
 					motorResCurr = motorResMax;
 				}
@@ -4651,9 +4661,9 @@ public void BuyNewKol () {
 					maxdamage = 17;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1400f;
-					maxacceleration = 240f;
-					acceleration = maxacceleration;
+					maxSpeed = -1400f;
+					maxAcceleration = 240f;
+					acceleration = maxAcceleration;
 					motorResMax = 8000f;
 					motorResCurr = motorResMax;
 				}
@@ -4670,9 +4680,9 @@ public void BuyNewKol () {
 					maxdamage = 18;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1800f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4689,9 +4699,9 @@ public void BuyNewKol () {
 					maxdamage = 15;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1600f;
-					maxacceleration = 300f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 300f;
+					acceleration = maxAcceleration;
 					motorResMax = 8000f;
 					motorResCurr = motorResMax;
 				}
@@ -4708,9 +4718,9 @@ public void BuyNewKol () {
 					maxdamage = 13;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1800f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4727,9 +4737,9 @@ public void BuyNewKol () {
 					maxdamage = 18;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -2000f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -2000f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 15000f;
 					motorResCurr = motorResMax;
 				}
@@ -4746,9 +4756,9 @@ public void BuyNewKol () {
 					maxdamage = 18;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1600f;
-					maxacceleration = 260f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 260f;
+					acceleration = maxAcceleration;
 					motorResMax = 8000f;
 					motorResCurr = motorResMax;
 				}
@@ -4765,7 +4775,7 @@ public void BuyNewKol () {
 					maxdamage = 15;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1800f;
+					maxSpeed = -1800f;
 					acceleration = 300f;
 					motorResMax = 11000f;
 					motorResCurr = motorResMax;
@@ -4783,9 +4793,9 @@ public void BuyNewKol () {
 					maxdamage = 20;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -1800f;
-					maxacceleration = 280f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 280f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4802,9 +4812,9 @@ public void BuyNewKol () {
 					maxdamage = 25;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1200f;
-					maxacceleration = 250f;
-					acceleration = maxacceleration;
+					maxSpeed = -1200f;
+					maxAcceleration = 250f;
+					acceleration = maxAcceleration;
 					motorResMax = 3000f;
 					motorResCurr = motorResMax;
 				}
@@ -4821,9 +4831,9 @@ public void BuyNewKol () {
 					maxdamage = 18;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1400f;
-					maxacceleration = 280f;
-					acceleration = maxacceleration;
+					maxSpeed = -1400f;
+					maxAcceleration = 280f;
+					acceleration = maxAcceleration;
 					motorResMax = 6000f;
 					motorResCurr = motorResMax;
 				}
@@ -4840,9 +4850,9 @@ public void BuyNewKol () {
 					maxdamage = 14;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1600f;
-					maxacceleration = 300f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 300f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4859,9 +4869,9 @@ public void BuyNewKol () {
 					maxdamage = 30;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1400f;
-					maxacceleration = 250f;
-					acceleration = maxacceleration;
+					maxSpeed = -1400f;
+					maxAcceleration = 250f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4878,9 +4888,9 @@ public void BuyNewKol () {
 					maxdamage = 25;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1600f;
-					maxacceleration = 280f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 280f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4897,9 +4907,9 @@ public void BuyNewKol () {
 					maxdamage = 35;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -1800f;
-					maxacceleration = 250f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 250f;
+					acceleration = maxAcceleration;
 					motorResMax = 15000f;
 					motorResCurr = motorResMax;
 				}
@@ -4916,9 +4926,9 @@ public void BuyNewKol () {
 					maxdamage = 28;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1600f;
-					maxacceleration = 300f;
-					acceleration = maxacceleration;
+					maxSpeed = -1600f;
+					maxAcceleration = 300f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -4935,9 +4945,9 @@ public void BuyNewKol () {
 					maxdamage = 25;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1800f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -1800f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 12000f;
 					motorResCurr = motorResMax;
 				}
@@ -4954,9 +4964,9 @@ public void BuyNewKol () {
 					maxdamage = 35;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -2000f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -2000f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 15000f;
 					motorResCurr = motorResMax;
 				}
@@ -4973,9 +4983,9 @@ public void BuyNewKol () {
 					maxdamage = 40;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -2000f;
-					maxacceleration = 350f;
-					acceleration = maxacceleration;
+					maxSpeed = -2000f;
+					maxAcceleration = 350f;
+					acceleration = maxAcceleration;
 					motorResMax = 8000f;
 					motorResCurr = motorResMax;
 				}
@@ -4992,9 +5002,9 @@ public void BuyNewKol () {
 					maxdamage = 35;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -2000f;
-					maxacceleration = 400f;
-					acceleration = maxacceleration;
+					maxSpeed = -2000f;
+					maxAcceleration = 400f;
+					acceleration = maxAcceleration;
 					motorResMax = 10000f;
 					motorResCurr = motorResMax;
 				}
@@ -5011,9 +5021,9 @@ public void BuyNewKol () {
 					maxdamage = 50;
 					damage = maxdamage;
 					toplivo = "M";
-					maxspeed = -2200f;
-					maxacceleration = 450f;
-					acceleration = maxacceleration;
+					maxSpeed = -2200f;
+					maxAcceleration = 450f;
+					acceleration = maxAcceleration;
 					motorResMax = 14000f;
 					motorResCurr = motorResMax;
 				}
@@ -5028,9 +5038,9 @@ public void BuyNewKol () {
 				maxdamage = 27;
 				damage = maxdamage;
 				toplivo = "AI80";
-				maxspeed = -3426.3f;
-				maxacceleration = 950f;
-				acceleration = maxacceleration;
+				maxSpeed = -3426.3f;
+				maxAcceleration = 950f;
+				acceleration = maxAcceleration;
 				motorResMax = 25000f;
 				motorResCurr = motorResMax;
 				break;
@@ -5039,9 +5049,9 @@ public void BuyNewKol () {
 				maxdamage = 29;
 				damage = maxdamage;
 				toplivo = "Dizel";
-				maxspeed = -3807f;
-				maxacceleration = 1050f;
-				acceleration = maxacceleration;
+				maxSpeed = -3807f;
+				maxAcceleration = 1050f;
+				acceleration = maxAcceleration;
 				motorResMax = 30000f;
 				motorResCurr = motorResMax;
 				break;
@@ -5050,9 +5060,9 @@ public void BuyNewKol () {
 				maxdamage = 33;
 				damage = maxdamage;
 				toplivo = "Dizel";
-				maxspeed = -3426.3f;
-				maxacceleration = 900f;
-				acceleration = maxacceleration;
+				maxSpeed = -3426.3f;
+				maxAcceleration = 900f;
+				acceleration = maxAcceleration;
 				motorResMax = 18000f;
 				motorResCurr = motorResMax;
 				break;
@@ -5063,9 +5073,9 @@ public void BuyNewKol () {
 					maxdamage = 24;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -800f;
-					maxacceleration = 220f;
-					acceleration = maxacceleration;
+					maxSpeed = -800f;
+					maxAcceleration = 220f;
+					acceleration = maxAcceleration;
 					motorResMax = 3000f;
 					motorResCurr = motorResMax;
 				}
@@ -5083,9 +5093,9 @@ public void BuyNewKol () {
 					maxdamage = 22;
 					damage = maxdamage;
 					toplivo = "B";
-					maxspeed = -1000f;
-					maxacceleration = 250f;
-					acceleration = maxacceleration;
+					maxSpeed = -1000f;
+					maxAcceleration = 250f;
+					acceleration = maxAcceleration;
 					motorResMax = 4000f;
 					motorResCurr = motorResMax;
 				}
@@ -5104,9 +5114,9 @@ public void BuyNewKol () {
 					maxdamage = 15;
 					damage = maxdamage;
 					toplivo = "D";
-					maxspeed = -1000f;
-					maxacceleration = 250f;
-					acceleration = maxacceleration;
+					maxSpeed = -1000f;
+					maxAcceleration = 250f;
+					acceleration = maxAcceleration;
 					motorResMax = 5000f;
 					motorResCurr = motorResMax;
 				}
@@ -5138,7 +5148,7 @@ public void BuyNewKol () {
 	public void RemontMotor () {
 		float koefficient = motorResCurr / motorResMax;
 		motorResCurr = motorResMax;
-		acceleration = maxacceleration;
+		acceleration = maxAcceleration;
 		damage = maxdamage;
 		if(Main.Money >= (int)((1 - koefficient) * costmotor * 0.7f)) { 
 		Main.Money -= (int)((1-koefficient)*costmotor* 0.7f);
@@ -5170,6 +5180,28 @@ public void BuyNewKol () {
 
 
 	public void SetSTO () {
+		/*
+		VehicleEntry entry = vehicleDatabase.vehicles.Find(v => v.carNumber == Main.CarNumber);
+		if (entry != null)
+		{
+			VehicleSaveSystem.SaveVehicleStateSto(
+				entry.data,
+				maxFuel,
+				fuel,
+				damage,
+				acceleration,
+				maxAcceleration,
+				brakeForce,
+				motorResMax,
+				motorResCurr,
+				kolodkiResMax,
+				kolodkiResCurr,
+				maxbrakeForce,
+				maxdamage,
+				carrying,
+				maxSpeed
+			);
+		}*/
 		switch (carnumber) {
 		case 0:
 
@@ -5179,21 +5211,6 @@ public void BuyNewKol () {
 		case 9:
 		case 10:
         case 54:
-                Main.MotorResMax1 = motorResMax;
-			Main.MotorResCurr1 = motorResCurr;
-			Main.KolodkiResMax1 = kolodkiResMax;
-			Main.KolodkiResCurr1 = kolodkiResCurr;
-			Main.BrakeForceIzh2715 = brakeForce;
-			Main.AccelerationIzh2715 = acceleration;
-			Main.DamageIzh2715 = damage;
-			//new
-			Main.FuelIzh2715 = fuel;
-			Main.CarryingIzh2715 = carrying;
-			Main.MaxSpeedIzh2715 = maxspeed;
-			Dvigateli.MaxfuelIzh = maxfuel;
-			Main.MaxbrakeForce1 = maxbrakeForce;
-			Main.Maxacceleration1 = maxacceleration;
-			Main.Maxdamage1 = maxdamage;
 			Dvigateli.DvigIzh = dvig;
 			Dvigateli.ToplivoIzh = toplivo;
 			Dvigateli.ResIzh = res;
@@ -5205,20 +5222,6 @@ public void BuyNewKol () {
 		case 12:
 		case 13:
         case 55:
-                Main.MotorResMax2 = motorResMax;
-			Main.MotorResCurr2 = motorResCurr;
-			Main.KolodkiResMax2 = kolodkiResMax;
-			Main.KolodkiResCurr2 = kolodkiResCurr;
-			Main.BrakeForceUaz = brakeForce;
-			Main.AccelerationUaz = acceleration;
-			Main.DamageUaz = damage;
-			Main.FuelUaz = fuel;
-			Main.CarryingUaz = carrying;
-			Main.MaxSpeedUaz = maxspeed;
-			Dvigateli.MaxfuelUaz = maxfuel;
-			Main.MaxbrakeForce2 = maxbrakeForce;
-			Main.Maxacceleration2 = maxacceleration;
-			Main.Maxdamage2 = maxdamage;
 			Dvigateli.DvigUaz = dvig;
 			Dvigateli.ToplivoUaz = toplivo;
 			Dvigateli.ResUaz = res;
@@ -5230,20 +5233,6 @@ public void BuyNewKol () {
             case 51:
             case 52:
             case 53:
-                Main.MotorResMax3 = motorResMax;
-			Main.MotorResCurr3 = motorResCurr;
-			Main.KolodkiResMax3 = kolodkiResMax;
-			Main.KolodkiResCurr3 = kolodkiResCurr;
-			Main.BrakeForceUazkomandos = brakeForce;
-			Main.AccelerationUazkomandos = acceleration;
-			Main.DamageUazkomandos = damage;
-			Main.FuelUazkomandos = fuel;
-			Main.CarryingUazkomandos = carrying;
-			Main.MaxSpeedUazkomandos = maxspeed;
-			Dvigateli.MaxfuelUazcomandos = maxfuel;
-			Main.MaxbrakeForce3 = maxbrakeForce;
-			Main.Maxacceleration3 = maxacceleration;
-			Main.Maxdamage3 = maxdamage;
 			Dvigateli.DvigUazcomandos = dvig;
 			Dvigateli.ToplivoUazcomandos = toplivo;
 			Dvigateli.ResUazcomandos = res;
@@ -5255,20 +5244,6 @@ public void BuyNewKol () {
 		case 15:
 		case 16:
         case 56:
-                Main.MotorResMax4 = motorResMax;
-			Main.MotorResCurr4 = motorResCurr;
-			Main.KolodkiResMax4 = kolodkiResMax;
-			Main.KolodkiResCurr4 = kolodkiResCurr;
-			Main.BrakeForceGazel3302 = brakeForce;
-			Main.AccelerationGazel3302 = acceleration;
-			Main.DamageGazel3302 = damage;
-			Main.FuelGazel3302 = fuel;
-			Main.CarryingGazel3302 = carrying;
-			Main.MaxSpeedGazel3302 = maxspeed;
-			Dvigateli.MaxfuelGazel = maxfuel;
-			Main.MaxbrakeForce4 = maxbrakeForce;
-			Main.Maxacceleration4 = maxacceleration;
-			Main.Maxdamage4 = maxdamage;
 			Dvigateli.DvigGazel = dvig;
 			Dvigateli.ToplivoGazel = toplivo;
 			Dvigateli.ResGazel = res;
@@ -5278,20 +5253,6 @@ public void BuyNewKol () {
 		case 5:
 		case 17:
 		case 18:
-			Main.MotorResMax5 = motorResMax;
-			Main.MotorResCurr5 = motorResCurr;
-			Main.KolodkiResMax5 = kolodkiResMax;
-			Main.KolodkiResCurr5 = kolodkiResCurr;
-			Main.BrakeForceGaz53 = brakeForce;
-			Main.AccelerationGaz53 = acceleration;
-			Main.DamageGaz53 = damage;
-			Main.FuelGaz53 = fuel;
-			Main.CarryingGaz53 = carrying;
-			Main.MaxSpeedGaz53 = maxspeed;
-			Dvigateli.MaxfuelGaz53 = maxfuel;
-			Main.MaxbrakeForce5 = maxbrakeForce;
-			Main.Maxacceleration5 = maxacceleration;
-			Main.Maxdamage5 = maxdamage;
 			Dvigateli.DvigGaz53 = dvig;
 			Dvigateli.ToplivoGaz53 = toplivo;
 			Dvigateli.ResGaz53 = res;
@@ -5301,20 +5262,6 @@ public void BuyNewKol () {
 		case 6:
 		case 19:
 		case 20:
-			Main.MotorResMax6 = motorResMax;
-			Main.MotorResCurr6 = motorResCurr;
-			Main.KolodkiResMax6 = kolodkiResMax;
-			Main.KolodkiResCurr6 = kolodkiResCurr;
-			Main.BrakeForceZil130 = brakeForce;
-			Main.AccelerationZil130 = acceleration;
-			Main.DamageZil130 = damage;
-			Main.FuelZil130 = fuel;
-			Main.CarryingZil130 = carrying;
-			Main.MaxSpeedZil130 = maxspeed;
-			Dvigateli.MaxfuelZil = maxfuel;
-			Main.MaxbrakeForce6 = maxbrakeForce;
-			Main.Maxacceleration6 = maxacceleration;
-			Main.Maxdamage6 = maxdamage;
 			Dvigateli.DvigZil = dvig;
 			Dvigateli.ToplivoZil = toplivo;
 			Dvigateli.ResZil = res;
@@ -5324,20 +5271,6 @@ public void BuyNewKol () {
 		case 7:
 		case 21:
 		case 22:
-			Main.MotorResMax7 = motorResMax;
-			Main.MotorResCurr7 = motorResCurr;
-			Main.KolodkiResMax7 = kolodkiResMax;
-			Main.KolodkiResCurr7 = kolodkiResCurr;
-			Main.BrakeForceZil130b1 = brakeForce;
-			Main.AccelerationZil130b1 = acceleration;
-			Main.DamageZil130b1 = damage;
-			Main.FuelZil130b1 = fuel;
-			Main.CarryingZil130b1 = carrying;
-			Main.MaxSpeedZil130b1 = maxspeed;
-			Dvigateli.MaxfuelZilb1 = maxfuel;
-			Main.MaxbrakeForce7 = maxbrakeForce;
-			Main.Maxacceleration7 = maxacceleration;
-			Main.Maxdamage7 = maxdamage;
 			Dvigateli.DvigZilb1 = dvig;
 			Dvigateli.ToplivoZilb1 = toplivo;
 			Dvigateli.ResZilb1 = res;
@@ -5349,20 +5282,6 @@ public void BuyNewKol () {
 		case 25:
 		case 26:
 		case 27:
-			Main.MotorResMaxVIS500 = motorResMax;
-			Main.MotorResCurrVIS500 = motorResCurr;
-			Main.KolodkiResMaxVIS500 = kolodkiResMax;
-			Main.KolodkiResCurrVIS500 = kolodkiResCurr;
-			Main.BrakeForceVIS500 = brakeForce;
-			Main.AccelerationVIS500 = acceleration;
-			Main.DamageVIS500 = damage;
-			Main.FuelVIS500 = fuel;
-			Main.CarryingVIS500 = carrying;
-			Main.MaxSpeedVIS500 = maxspeed;
-			Dvigateli.MaxfuelVIS500 = maxfuel;
-			Main.MaxbrakeForceVIS500 = maxbrakeForce;
-			Main.MaxaccelerationVIS500 = maxacceleration;
-			Main.MaxdamageVIS500 = maxdamage;
 			Dvigateli.DvigVIS500 = dvig;
 			Dvigateli.ToplivoVIS500 = toplivo;
 			Dvigateli.ResVIS500 = res;
@@ -5374,20 +5293,6 @@ public void BuyNewKol () {
 		case 30:
 		case 31:
 		case 32:
-			Main.MotorResMaxVIS516 = motorResMax;
-			Main.MotorResCurrVIS516 = motorResCurr;
-			Main.KolodkiResMaxVIS516 = kolodkiResMax;
-			Main.KolodkiResCurrVIS516 = kolodkiResCurr;
-			Main.BrakeForceVIS516 = brakeForce;
-			Main.AccelerationVIS516 = acceleration;
-			Main.DamageVIS516 = damage;
-			Main.FuelVIS516 = fuel;
-			Main.CarryingVIS516 = carrying;
-			Main.MaxSpeedVIS516 = maxspeed;
-			Dvigateli.MaxfuelVIS516 = maxfuel;
-			Main.MaxbrakeForceVIS516 = maxbrakeForce;
-			Main.MaxaccelerationVIS516 = maxacceleration;
-			Main.MaxdamageVIS516 = maxdamage;
 			Dvigateli.DvigVIS516 = dvig;
 			Dvigateli.ToplivoVIS516 = toplivo;
 			Dvigateli.ResVIS516 = res;
@@ -5400,20 +5305,6 @@ public void BuyNewKol () {
 		case 36:
 		case 37:
 		case 38:
-			Main.MotorResMaxVIS504 = motorResMax;
-			Main.MotorResCurrVIS504 = motorResCurr;
-			Main.KolodkiResMaxVIS504 = kolodkiResMax;
-			Main.KolodkiResCurrVIS504 = kolodkiResCurr;
-			Main.BrakeForceVIS504 = brakeForce;
-			Main.AccelerationVIS504 = acceleration;
-			Main.DamageVIS504 = damage;
-			Main.FuelVIS504 = fuel;
-			Main.CarryingVIS504 = carrying;
-			Main.MaxSpeedVIS504 = maxspeed;
-			Dvigateli.MaxfuelVIS504 = maxfuel;
-			Main.MaxbrakeForceVIS504 = maxbrakeForce;
-			Main.MaxaccelerationVIS504 = maxacceleration;
-			Main.MaxdamageVIS504 = maxdamage;
 			Dvigateli.DvigVIS504 = dvig;
 			Dvigateli.ToplivoVIS504 = toplivo;
 			Dvigateli.ResVIS504 = res;
@@ -5424,20 +5315,6 @@ public void BuyNewKol () {
 		case 40:
 		case 41:
 		case 42:
-			Main.MotorResMaxVIS515 = motorResMax;
-			Main.MotorResCurrVIS515 = motorResCurr;
-			Main.KolodkiResMaxVIS515 = kolodkiResMax;
-			Main.KolodkiResCurrVIS515 = kolodkiResCurr;
-			Main.BrakeForceVIS515 = brakeForce;
-			Main.AccelerationVIS515 = acceleration;
-			Main.DamageVIS515 = damage;
-			Main.FuelVIS515 = fuel;
-			Main.CarryingVIS515 = carrying;
-			Main.MaxSpeedVIS515 = maxspeed;
-			Dvigateli.MaxfuelVIS515 = maxfuel;
-			Main.MaxbrakeForceVIS515 = maxbrakeForce;
-			Main.MaxaccelerationVIS515 = maxacceleration;
-			Main.MaxdamageVIS515 = maxdamage;
 			Dvigateli.DvigVIS515 = dvig;
 			Dvigateli.ToplivoVIS515 = toplivo;
 			Dvigateli.ResVIS515 = res;
@@ -5445,160 +5322,48 @@ public void BuyNewKol () {
 			Dvigateli.KolVIS515 = kol;
 			break;
 		case 43: //автобус1
-			Main.MotorResMaxclimber452 = motorResMax;
-			Main.MotorResCurrclimber452 = motorResCurr;
-			Main.KolodkiResMaxclimber452 = kolodkiResMax;
-			Main.KolodkiResCurrclimber452 = kolodkiResCurr;
-			Main.BrakeForceclimber452 = brakeForce;
-			Main.Accelerationclimber452 = acceleration;
-			Main.Damageclimber452 = damage;
-			Main.Fuelclimber452 = fuel;
-			Main.Carryingclimber452 = carrying;
-			Main.MaxSpeedclimber452 = maxspeed;
-			Dvigateli.Maxfuelclimber452 = maxfuel;
-			Main.MaxbrakeForceclimber452 = maxbrakeForce;
-			Main.Maxaccelerationclimber452 = maxacceleration;
-			Main.Maxdamageclimber452 = maxdamage;
 			Dvigateli.Dvigclimber452 = dvig;
 			Dvigateli.Toplivoclimber452 = toplivo;
 			Dvigateli.Bakclimber452 = bak;
 			Dvigateli.Kolclimber452 = kol;
 			break;
 		case 44: //автобус2
-			Main.MotorResMaxHarker322 = motorResMax;
-			Main.MotorResCurrHarker322 = motorResCurr;
-			Main.KolodkiResMaxHarker322 = kolodkiResMax;
-			Main.KolodkiResCurrHarker322 = kolodkiResCurr;
-			Main.BrakeForceHarker322 = brakeForce;
-			Main.AccelerationHarker322 = acceleration;
-			Main.DamageHarker322 = damage;
-			Main.FuelHarker322 = fuel;
-			Main.CarryingHarker322 = carrying;
-			Main.MaxSpeedHarker322 = maxspeed;
-			Dvigateli.MaxfuelHarker322 = maxfuel;
-			Main.MaxbrakeForceHarker322 = maxbrakeForce;
-			Main.MaxaccelerationHarker322 = maxacceleration;
-			Main.MaxdamageHarker322 = maxdamage;
 			Dvigateli.DvigHarker322 = dvig;
 			Dvigateli.ToplivoHarker322 = toplivo;
 			Dvigateli.BakHarker322 = bak;
 			Dvigateli.KolHarker322 = kol;
 			break;
 		case 45: //автобус3
-			Main.MotorResMaxzac3201 = motorResMax;
-			Main.MotorResCurrzac3201 = motorResCurr;
-			Main.KolodkiResMaxzac3201 = kolodkiResMax;
-			Main.KolodkiResCurrzac3201 = kolodkiResCurr;
-			Main.BrakeForcezac3201 = brakeForce;
-			Main.Accelerationzac3201 = acceleration;
-			Main.Damagezac3201 = damage;
-			Main.Fuelzac3201 = fuel;
-			Main.Carryingzac3201 = carrying;
-			Main.MaxSpeedzac3201 = maxspeed;
-			Dvigateli.Maxfuelzac3201 = maxfuel;
-			Main.MaxbrakeForcezac3201 = maxbrakeForce;
-			Main.Maxaccelerationzac3201 = maxacceleration;
-			Main.Maxdamagezac3201 = maxdamage;
 			Dvigateli.Dvigzac3201 = dvig;
 			Dvigateli.Toplivozac3201 = toplivo;
 			Dvigateli.Bakzac3201 = bak;
 			Dvigateli.Kolzac3201 = kol;
 			break;
 		case 46: //автобус4
-			Main.MotorResMaxKzac685 = motorResMax;
-			Main.MotorResCurrKzac685 = motorResCurr;
-			Main.KolodkiResMaxKzac685 = kolodkiResMax;
-			Main.KolodkiResCurrKzac685 = kolodkiResCurr;
-			Main.BrakeForceKzac685 = brakeForce;
-			Main.AccelerationKzac685 = acceleration;
-			Main.DamageKzac685 = damage;
-			Main.FuelKzac685 = fuel;
-			Main.CarryingKzac685 = carrying;
-			Main.MaxSpeedKzac685 = maxspeed;
-			Dvigateli.MaxfuelKzac685 = maxfuel;
-			Main.MaxbrakeForceKzac685 = maxbrakeForce;
-			Main.MaxaccelerationKzac685 = maxacceleration;
-			Main.MaxdamageKzac685 = maxdamage;
 			Dvigateli.DvigKzac685 = dvig;
 			Dvigateli.ToplivoKzac685 = toplivo;
 			Dvigateli.BakKzac685 = bak;
 			Dvigateli.KolKzac685 = kol;
 			break;
 		case 47: //автобус5
-			Main.MotorResMaxzac3205 = motorResMax;
-			Main.MotorResCurrzac3205 = motorResCurr;
-			Main.KolodkiResMaxzac3205 = kolodkiResMax;
-			Main.KolodkiResCurrzac3205 = kolodkiResCurr;
-			Main.BrakeForcezac3205 = brakeForce;
-			Main.Accelerationzac3205 = acceleration;
-			Main.Damagezac3205 = damage;
-			Main.Fuelzac3205 = fuel;
-			Main.Carryingzac3205 = carrying;
-			Main.MaxSpeedzac3205 = maxspeed;
-			Dvigateli.Maxfuelzac3205 = maxfuel;
-			Main.MaxbrakeForcezac3205 = maxbrakeForce;
-			Main.Maxaccelerationzac3205 = maxacceleration;
-			Main.Maxdamagezac3205 = maxdamage;
 			Dvigateli.Dvigzac3205 = dvig;
 			Dvigateli.Toplivozac3205 = toplivo;
 			Dvigateli.Bakzac3205 = bak;
 			Dvigateli.Kolzac3205 = kol;
 			break;
 		case 48: //автобус6
-			Main.MotorResMaxliaz = motorResMax;
-			Main.MotorResCurrliaz = motorResCurr;
-			Main.KolodkiResMaxliaz = kolodkiResMax;
-			Main.KolodkiResCurrliaz = kolodkiResCurr;
-			Main.BrakeForceliaz = brakeForce;
-			Main.Accelerationliaz = acceleration;
-			Main.Damageliaz = damage;
-			Main.Fuelliaz = fuel;
-			Main.Carryingliaz = carrying;
-			Main.MaxSpeedliaz = maxspeed;
-			Dvigateli.Maxfuelliaz = maxfuel;
-			Main.MaxbrakeForceliaz = maxbrakeForce;
-			Main.Maxaccelerationliaz = maxacceleration;
-			Main.Maxdamageliaz = maxdamage;
 			Dvigateli.Dvigliaz = dvig;
 			Dvigateli.Toplivoliaz = toplivo;
 			Dvigateli.Bakliaz = bak;
 			Dvigateli.Kolliaz = kol;
 			break;
 		case 49: //автобус7
-			Main.MotorResMaxikarus = motorResMax;
-			Main.MotorResCurrikarus = motorResCurr;
-			Main.KolodkiResMaxikarus = kolodkiResMax;
-			Main.KolodkiResCurrikarus = kolodkiResCurr;
-			Main.BrakeForceikarus = brakeForce;
-			Main.Accelerationikarus = acceleration;
-			Main.Damageikarus = damage;
-			Main.Fuelikarus = fuel;
-			Main.Carryingikarus = carrying;
-			Main.MaxSpeedikarus = maxspeed;
-			Dvigateli.Maxfuelikarus = maxfuel;
-			Main.MaxbrakeForceikarus = maxbrakeForce;
-			Main.Maxaccelerationikarus = maxacceleration;
-			Main.Maxdamageikarus = maxdamage;
 			Dvigateli.Dvigikarus = dvig;
 			Dvigateli.Toplivoikarus = toplivo;
 			Dvigateli.Bakikarus = bak;
 			Dvigateli.Kolikarus = kol;
 			break;
 		case 57: //KAS AMOF15
-			Main.MotorResMaxAMOF15 = motorResMax;
-			Main.MotorResCurrAMOF15 = motorResCurr;
-			Main.KolodkiResMaxAMOF15 = kolodkiResMax;
-			Main.KolodkiResCurrAMOF15 = kolodkiResCurr;
-			Main.BrakeForceAMOF15 = brakeForce;
-			Main.AccelerationAMOF15 = acceleration;
-			Main.DamageAMOF15 = damage;
-			Main.FuelAMOF15 = fuel;
-			Main.CarryingAMOF15 = carrying;
-			Main.MaxSpeedAMOF15 = maxspeed;
-			Dvigateli.MaxfuelAMOF15 = maxfuel;
-			Main.MaxbrakeForceAMOF15 = maxbrakeForce;
-			Main.MaxaccelerationAMOF15 = maxacceleration;
-			Main.MaxdamageAMOF15 = maxdamage;
 			Dvigateli.DvigAMOF15 = dvig;
 			Dvigateli.ToplivoAMOF15 = toplivo;
 			Dvigateli.BakAMOF15 = bak;
@@ -5618,6 +5383,30 @@ public void BuyNewKol () {
 			BBoughtAntiradar.SetActive (true);
 		}
 		carnumber = Main.CarNumber;
+		/*
+		VehicleEntry entry = vehicleDatabase.vehicles.Find(v => v.carNumber == carnumber);
+
+		if (entry != null && entry.data != null && entry.data.vehiclePrefab != null)
+		{
+			VehicleData data = entry.data;
+			
+			maxFuel = data.fuel;
+			fuel = data.fuel;
+			damage = data.damage;
+			maxSpeed = data.maxSpeed;
+			acceleration = data.acceleration;
+			maxAcceleration = data.maxAcceleration;
+			brakeForce = data.brakeForce;
+			motorResMax = data.motorResMax;
+			motorResCurr = data.motorResCurrent;
+			kolodkiResMax = data.padsResMax;
+			kolodkiResCurr = data.padsResCurrent;
+			maxbrakeForce = data.maxBrakeForce;
+			maxdamage = data.maxDamage;
+			carrying = data.carryingCapacity;
+			maxSpeed = data.maxSpeed;
+		}*/
+		carnumber = Main.CarNumber;
 		switch (carnumber) {
 		case 0:
 			//прописать какую нибудь картинку выберите машину в гараже
@@ -5626,27 +5415,9 @@ public void BuyNewKol () {
 		case 8:
 		case 9:
 		case 10:
-            case 54:
-                //sto
-                //costmotor = 3000;
-                //costkolodki = 1000;
-                CloseMotorRemont ();
+		case 54:
+			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax1;
-			motorResCurr = Main.MotorResCurr1;
-			kolodkiResMax = Main.KolodkiResMax1;
-			kolodkiResCurr = Main.KolodkiResCurr1;
-			acceleration = Main.AccelerationIzh2715;
-			brakeForce = Main.BrakeForceIzh2715;
-			damage = Main.DamageIzh2715;
-			maxacceleration = Main.Maxacceleration1;
-			maxbrakeForce = Main.MaxbrakeForce1;
-			maxdamage = Main.Maxdamage1;
-			//new
-			fuel = Main.FuelIzh2715;
-			carrying = Main.CarryingIzh2715;
-			maxspeed = Main.MaxSpeedIzh2715;
-			maxfuel = Dvigateli.MaxfuelIzh;
 			dvig = Dvigateli.DvigIzh;
 			switch (dvig) {
 			case 1:
@@ -5689,24 +5460,9 @@ public void BuyNewKol () {
 		case 11:
 		case 12:
 		case 13:
-            case 55:
-                //costmotor = 4000;
-                CloseMotorRemont ();
+		case 55:
+			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax2;
-			motorResCurr = Main.MotorResCurr2;
-			kolodkiResMax = Main.KolodkiResMax2;
-			kolodkiResCurr = Main.KolodkiResCurr2;
-			acceleration = Main.AccelerationUaz;
-			brakeForce = Main.BrakeForceUaz;
-			damage = Main.DamageUaz;
-			maxacceleration = Main.Maxacceleration2;
-			maxbrakeForce = Main.MaxbrakeForce2;
-			maxdamage = Main.Maxdamage2;
-			fuel = Main.FuelUaz;
-			carrying = Main.CarryingUaz;
-			maxspeed = Main.MaxSpeedUaz;
-			maxfuel = Dvigateli.MaxfuelUaz;
 			dvig = Dvigateli.DvigUaz;
 			switch (dvig) {
 			case 4:
@@ -5746,27 +5502,12 @@ public void BuyNewKol () {
 			}
 			break;
 		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                //costmotor = 12000;
+		case 50:
+        case 51:
+        case 52:
+        case 53:
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax3;
-			motorResCurr = Main.MotorResCurr3;
-			kolodkiResMax = Main.KolodkiResMax3;
-			kolodkiResCurr = Main.KolodkiResCurr3;
-			acceleration = Main.AccelerationUazkomandos;
-			brakeForce = Main.BrakeForceUazkomandos;
-			damage = Main.DamageUazkomandos;
-			maxacceleration = Main.Maxacceleration3;
-			maxbrakeForce = Main.MaxbrakeForce3;
-			maxdamage = Main.Maxdamage3;
-			fuel = Main.FuelUazkomandos;
-			carrying = Main.CarryingUazkomandos;
-			maxspeed = Main.MaxSpeedUazkomandos;
-			maxfuel = Dvigateli.MaxfuelUazcomandos;
 			dvig = Dvigateli.DvigUazcomandos;
 			switch (dvig) {
 			case 7:
@@ -5809,24 +5550,9 @@ public void BuyNewKol () {
 		case 14:
 		case 15:
 		case 16:
-            case 56:
-                //	costmotor = 4000;
-                CloseMotorRemont ();
+		case 56:
+			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax4;
-			motorResCurr = Main.MotorResCurr4;
-			kolodkiResMax = Main.KolodkiResMax4;
-			kolodkiResCurr = Main.KolodkiResCurr4;
-			acceleration = Main.AccelerationGazel3302;
-			brakeForce = Main.BrakeForceGazel3302;
-			damage = Main.DamageGazel3302;
-			maxacceleration = Main.Maxacceleration4;
-			maxbrakeForce = Main.MaxbrakeForce4;
-			maxdamage = Main.Maxdamage4;
-			fuel = Main.FuelGazel3302;
-			carrying = Main.CarryingGazel3302;
-			maxspeed = Main.MaxSpeedGazel3302;
-			maxfuel = Dvigateli.MaxfuelGazel;
 			dvig = Dvigateli.DvigGazel;
 			switch (dvig) {
 			case 10:
@@ -5855,11 +5581,11 @@ public void BuyNewKol () {
 				costkolodki = 9000;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 11000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3:
+				costkolodki = 11000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 7000;
 				Kolodka1.SetActive (true);
 				break;
@@ -5868,23 +5594,8 @@ public void BuyNewKol () {
 		case 5:
 		case 17:
 		case 18:
-		//	costmotor = 12000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax5;
-			motorResCurr = Main.MotorResCurr5;
-			kolodkiResMax = Main.KolodkiResMax5;
-			kolodkiResCurr = Main.KolodkiResCurr5;
-			acceleration = Main.AccelerationGaz53;
-			brakeForce = Main.BrakeForceGaz53;
-			damage = Main.DamageGaz53;
-			maxacceleration = Main.Maxacceleration5;
-			maxbrakeForce = Main.MaxbrakeForce5;
-			maxdamage = Main.Maxdamage5;
-			fuel = Main.FuelGaz53;
-			carrying = Main.CarryingGaz53;
-			maxspeed = Main.MaxSpeedGaz53;
-			maxfuel = Dvigateli.MaxfuelGaz53;
 			dvig = Dvigateli.DvigGaz53;
 			switch (dvig) {
 			case 13:
@@ -5926,23 +5637,8 @@ public void BuyNewKol () {
 		case 6:
 		case 19:
 		case 20:
-			//costmotor = 35000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax6;
-			motorResCurr = Main.MotorResCurr6;
-			kolodkiResMax = Main.KolodkiResMax6;
-			kolodkiResCurr = Main.KolodkiResCurr6;
-			acceleration = Main.AccelerationZil130;
-			brakeForce = Main.BrakeForceZil130;
-			damage = Main.DamageZil130;
-			maxacceleration = Main.Maxacceleration6;
-			maxbrakeForce = Main.MaxbrakeForce6;
-			maxdamage = Main.Maxdamage6;
-			fuel = Main.FuelZil130;
-			carrying = Main.CarryingZil130;
-			maxspeed = Main.MaxSpeedZil130;
-			maxfuel = Dvigateli.MaxfuelZil;
 			dvig = Dvigateli.DvigZil;
 			switch (dvig) {
 			case 16:
@@ -5971,11 +5667,11 @@ public void BuyNewKol () {
 				costkolodki = 7000;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 9000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3:
+				costkolodki = 9000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 5000;
 				Kolodka1.SetActive (true);
 				break;
@@ -5984,23 +5680,8 @@ public void BuyNewKol () {
 		case 7:
 		case 21:
 		case 22:
-			//costmotor = 35000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMax7;
-			motorResCurr = Main.MotorResCurr7;
-			kolodkiResMax = Main.KolodkiResMax7;
-			kolodkiResCurr = Main.KolodkiResCurr7;
-			acceleration = Main.AccelerationZil130b1;
-			brakeForce = Main.BrakeForceZil130b1;
-			damage = Main.DamageZil130b1;
-			maxacceleration = Main.Maxacceleration7;
-			maxbrakeForce = Main.MaxbrakeForce7;
-			maxdamage = Main.Maxdamage7;
-			fuel = Main.FuelZil130b1;
-			carrying = Main.CarryingZil130b1;
-			maxspeed = Main.MaxSpeedZil130b1;
-			maxfuel = Dvigateli.MaxfuelZilb1;
 			dvig = Dvigateli.DvigZilb1;
 			switch (dvig) {
 			case 19:
@@ -6029,11 +5710,11 @@ public void BuyNewKol () {
 				costkolodki = 700;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 1000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3:
+				costkolodki = 1000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 500;
 				Kolodka1.SetActive (true);
 				break;
@@ -6045,23 +5726,8 @@ public void BuyNewKol () {
 		case 25:
 		case 26:
 		case 27:
-			//costmotor = 49000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxVIS500;
-			motorResCurr = Main.MotorResCurrVIS500;
-			kolodkiResMax = Main.KolodkiResMaxVIS500;
-			kolodkiResCurr = Main.KolodkiResCurrVIS500;
-			acceleration = Main.AccelerationVIS500;
-			brakeForce = Main.BrakeForceVIS500;
-			damage = Main.DamageVIS500;
-			maxacceleration = Main.MaxaccelerationVIS500;
-			maxbrakeForce = Main.MaxbrakeForceVIS500;
-			maxdamage = Main.MaxdamageVIS500;
-			fuel = Main.FuelVIS500;
-			carrying = Main.CarryingVIS500;
-			maxspeed = Main.MaxSpeedVIS500;
-			maxfuel = Dvigateli.MaxfuelVIS500;
 			dvig = Dvigateli.DvigVIS500;
 			switch (dvig) {
 			case 22:
@@ -6108,20 +5774,6 @@ public void BuyNewKol () {
 		//	costmotor = 49000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxVIS516;
-			motorResCurr = Main.MotorResCurrVIS516;
-			kolodkiResMax = Main.KolodkiResMaxVIS516;
-			kolodkiResCurr = Main.KolodkiResCurrVIS516;
-			acceleration = Main.AccelerationVIS516;
-			brakeForce = Main.BrakeForceVIS516;
-			damage = Main.DamageVIS516;
-			maxacceleration = Main.MaxaccelerationVIS516;
-			maxbrakeForce = Main.MaxbrakeForceVIS516;
-			maxdamage = Main.MaxdamageVIS516;
-			fuel = Main.FuelVIS516;
-			carrying = Main.CarryingVIS516;
-			maxspeed = Main.MaxSpeedVIS516;
-			maxfuel = Dvigateli.MaxfuelVIS516;
 			dvig = Dvigateli.DvigVIS516;
 			switch (dvig) {
 			case 22:
@@ -6150,11 +5802,11 @@ public void BuyNewKol () {
 				costkolodki = 16000;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 20000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3:
+				costkolodki = 20000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 12000;
 				Kolodka1.SetActive (true);
 				break;
@@ -6169,20 +5821,6 @@ public void BuyNewKol () {
 		//	costmotor = 49000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxVIS504;
-			motorResCurr = Main.MotorResCurrVIS504;
-			kolodkiResMax = Main.KolodkiResMaxVIS504;
-			kolodkiResCurr = Main.KolodkiResCurrVIS504;
-			acceleration = Main.AccelerationVIS504;
-			brakeForce = Main.BrakeForceVIS504;
-			damage = Main.DamageVIS504;
-			maxacceleration = Main.MaxaccelerationVIS504;
-			maxbrakeForce = Main.MaxbrakeForceVIS504;
-			maxdamage = Main.MaxdamageVIS504;
-			fuel = Main.FuelVIS504;
-			carrying = Main.CarryingVIS504;
-			maxspeed = Main.MaxSpeedVIS504;
-			maxfuel = Dvigateli.MaxfuelVIS504;
 			dvig = Dvigateli.DvigVIS504;
 			switch (dvig) {
 			case 25:
@@ -6211,11 +5849,11 @@ public void BuyNewKol () {
 				costkolodki = 12000;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 15000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3:
+				costkolodki = 15000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 9000;
 				Kolodka1.SetActive (true);
 				break;
@@ -6228,20 +5866,6 @@ public void BuyNewKol () {
 		//	costmotor = 49000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxVIS515;
-			motorResCurr = Main.MotorResCurrVIS515;
-			kolodkiResMax = Main.KolodkiResMaxVIS515;
-			kolodkiResCurr = Main.KolodkiResCurrVIS515;
-			acceleration = Main.AccelerationVIS515;
-			brakeForce = Main.BrakeForceVIS515;
-			damage = Main.DamageVIS515;
-			maxacceleration = Main.MaxaccelerationVIS515;
-			maxbrakeForce = Main.MaxbrakeForceVIS515;
-			maxdamage = Main.MaxdamageVIS515;
-			fuel = Main.FuelVIS515;
-			carrying = Main.CarryingVIS515;
-			maxspeed = Main.MaxSpeedVIS515;
-			maxfuel = Dvigateli.MaxfuelVIS515;
 			dvig = Dvigateli.DvigVIS515;
 			switch (dvig) {
 			case 28:
@@ -6270,11 +5894,11 @@ public void BuyNewKol () {
 				costkolodki = 18000;
 				Kolodka2.SetActive (true);
 				break;
-                    case 3:
-                        costkolodki = 22000;
-                        Kolodka3.SetActive(true);
-                        break;
-                    default:
+			case 3: 
+				costkolodki = 22000;
+				Kolodka3.SetActive(true);
+				break;
+			default:
 				costkolodki = 12000;
 				Kolodka1.SetActive (true);
 				break;
@@ -6284,20 +5908,6 @@ public void BuyNewKol () {
 		//	costmotor = 4000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxclimber452;
-			motorResCurr = Main.MotorResCurrclimber452;
-			kolodkiResMax = Main.KolodkiResMaxclimber452;
-			kolodkiResCurr = Main.KolodkiResCurrclimber452;
-			acceleration = Main.Accelerationclimber452;
-			brakeForce = Main.BrakeForceclimber452;
-			damage = Main.Damageclimber452;
-			maxacceleration = Main.Maxaccelerationclimber452;
-			maxbrakeForce = Main.MaxbrakeForceclimber452;
-			maxdamage = Main.Maxdamageclimber452;
-			fuel = Main.Fuelclimber452;
-			carrying = Main.Carryingclimber452;
-			maxspeed = Main.MaxSpeedclimber452;
-			maxfuel = Dvigateli.Maxfuelclimber452;
 			dvig = Dvigateli.Dvigclimber452;
 			switch (dvig) {
 			case 18:
@@ -6335,20 +5945,6 @@ public void BuyNewKol () {
 		//	costmotor = 4000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxHarker322;
-			motorResCurr = Main.MotorResCurrHarker322;
-			kolodkiResMax = Main.KolodkiResMaxHarker322;
-			kolodkiResCurr = Main.KolodkiResCurrHarker322;
-			acceleration = Main.AccelerationHarker322;
-			brakeForce = Main.BrakeForceHarker322;
-			damage = Main.DamageHarker322;
-			maxacceleration = Main.MaxaccelerationHarker322;
-			maxbrakeForce = Main.MaxbrakeForceHarker322;
-			maxdamage = Main.MaxdamageHarker322;
-			fuel = Main.FuelHarker322;
-			carrying = Main.CarryingHarker322;
-			maxspeed = Main.MaxSpeedHarker322;
-			maxfuel = Dvigateli.MaxfuelHarker322;
 			dvig = Dvigateli.DvigHarker322;
 			switch (dvig) {
 			case 19:
@@ -6386,20 +5982,6 @@ public void BuyNewKol () {
 		//	costmotor = 12000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxzac3201;
-			motorResCurr = Main.MotorResCurrzac3201;
-			kolodkiResMax = Main.KolodkiResMaxzac3201;
-			kolodkiResCurr = Main.KolodkiResCurrzac3201;
-			acceleration = Main.Accelerationzac3201;
-			brakeForce = Main.BrakeForcezac3201;
-			damage = Main.Damagezac3201;
-			maxacceleration = Main.Maxaccelerationzac3201;
-			maxbrakeForce = Main.MaxbrakeForcezac3201;
-			maxdamage = Main.Maxdamagezac3201;
-			fuel = Main.Fuelzac3201;
-			carrying = Main.Carryingzac3201;
-			maxspeed = Main.MaxSpeedzac3201;
-			maxfuel = Dvigateli.Maxfuelzac3201;
 			dvig = Dvigateli.Dvigzac3201;
 			switch (dvig) {
 			case 23:
@@ -6437,20 +6019,6 @@ public void BuyNewKol () {
 			//costmotor = 12000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxKzac685;
-			motorResCurr = Main.MotorResCurrKzac685;
-			kolodkiResMax = Main.KolodkiResMaxKzac685;
-			kolodkiResCurr = Main.KolodkiResCurrKzac685;
-			acceleration = Main.AccelerationKzac685;
-			brakeForce = Main.BrakeForceKzac685;
-			damage = Main.DamageKzac685;
-			maxacceleration = Main.MaxaccelerationKzac685;
-			maxbrakeForce = Main.MaxbrakeForceKzac685;
-			maxdamage = Main.MaxdamageKzac685;
-			fuel = Main.FuelKzac685;
-			carrying = Main.CarryingKzac685;
-			maxspeed = Main.MaxSpeedKzac685;
-			maxfuel = Dvigateli.MaxfuelKzac685;
 			dvig = Dvigateli.DvigKzac685;
 			switch (dvig) {
 			case 24:
@@ -6488,20 +6056,6 @@ public void BuyNewKol () {
 			//costmotor = 12000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxzac3205;
-			motorResCurr = Main.MotorResCurrzac3205;
-			kolodkiResMax = Main.KolodkiResMaxzac3205;
-			kolodkiResCurr = Main.KolodkiResCurrzac3205;
-			acceleration = Main.Accelerationzac3205;
-			brakeForce = Main.BrakeForcezac3205;
-			damage = Main.Damagezac3205;
-			maxacceleration = Main.Maxaccelerationzac3205;
-			maxbrakeForce = Main.MaxbrakeForcezac3205;
-			maxdamage = Main.Maxdamagezac3205;
-			fuel = Main.Fuelzac3205;
-			carrying = Main.Carryingzac3205;
-			maxspeed = Main.MaxSpeedzac3205;
-			maxfuel = Dvigateli.Maxfuelzac3205;
 			dvig = Dvigateli.Dvigzac3205;
 			switch (dvig) {
 			case 25:
@@ -6539,20 +6093,6 @@ public void BuyNewKol () {
 		//	costmotor = 35000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxliaz;
-			motorResCurr = Main.MotorResCurrliaz;
-			kolodkiResMax = Main.KolodkiResMaxliaz;
-			kolodkiResCurr = Main.KolodkiResCurrliaz;
-			acceleration = Main.Accelerationliaz;
-			brakeForce = Main.BrakeForceliaz;
-			damage = Main.Damageliaz;
-			maxacceleration = Main.Maxaccelerationliaz;
-			maxbrakeForce = Main.MaxbrakeForceliaz;
-			maxdamage = Main.Maxdamageliaz;
-			fuel = Main.Fuelliaz;
-			carrying = Main.Carryingliaz;
-			maxspeed = Main.MaxSpeedliaz;
-			maxfuel = Dvigateli.Maxfuelliaz;
 			dvig = Dvigateli.Dvigliaz;
 			switch (dvig) {
 			case 30:
@@ -6591,20 +6131,6 @@ public void BuyNewKol () {
 			//costkolodki = 7000;
 			CloseMotorRemont ();
 			CloseKolodkaRemont ();
-			motorResMax = Main.MotorResMaxikarus;
-			motorResCurr = Main.MotorResCurrikarus;
-			kolodkiResMax = Main.KolodkiResMaxikarus;
-			kolodkiResCurr = Main.KolodkiResCurrikarus;
-			acceleration = Main.Accelerationikarus;
-			brakeForce = Main.BrakeForceikarus;
-			damage = Main.Damageikarus;
-			maxacceleration = Main.Maxaccelerationikarus;
-			maxbrakeForce = Main.MaxbrakeForceikarus;
-			maxdamage = Main.Maxdamageikarus;
-			fuel = Main.Fuelikarus;
-			carrying = Main.Carryingikarus;
-			maxspeed = Main.MaxSpeedikarus;
-			maxfuel = Dvigateli.Maxfuelikarus;
 			dvig = Dvigateli.Dvigikarus;
 			switch (dvig) {
 			case 33:
@@ -6630,23 +6156,9 @@ public void BuyNewKol () {
 				break;
 			}
 				break;
-			case 57:				
+		case 57:				
 				CloseMotorRemont();
 				CloseKolodkaRemont();
-				motorResMax = Main.MotorResCurrAMOF15;
-				motorResCurr = Main.MotorResCurrAMOF15;
-				kolodkiResMax = Main.KolodkiResMaxAMOF15;
-				kolodkiResCurr = Main.KolodkiResCurrAMOF15;
-				acceleration = Main.AccelerationAMOF15;
-				brakeForce = Main.BrakeForceAMOF15;
-				damage = Main.DamageAMOF15;
-				maxacceleration = Main.MaxaccelerationAMOF15;
-				maxbrakeForce = Main.MaxbrakeForceAMOF15;
-				maxdamage = Main.MaxdamageAMOF15;			
-				fuel = Main.FuelAMOF15;
-				carrying = Main.CarryingAMOF15;
-				maxspeed = Main.MaxSpeedAMOF15;
-				maxfuel = Dvigateli.MaxfuelAMOF15;
 				dvig = Dvigateli.DvigAMOF15;
 				switch (dvig)
 				{

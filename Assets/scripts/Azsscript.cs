@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Cars;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,8 @@ public class Azsscript : MonoBehaviour {
 
 	public float fuel;
 	public float maxfuel;
-	public string toplivo;
+	
+	public FuelType fuelType;
 	public float price;
 	public float targetfuel;
 	public int litri;
@@ -34,7 +36,18 @@ public class Azsscript : MonoBehaviour {
 	public Animator anim;
 	public AudioSource door, pic;
 
-
+	//cheni na toplivo
+	private static float pricetoplivoM = 16f;
+	private static float pricetoplivoB = 40f;
+	private static float pricetoplivoG = 23f;
+	private static float pricetoplivoD = 45f;
+	
+	private VehicleDatabase _vehicleDatabase;
+	private VehicleRuntime _vehicle;
+	private int _carNumber;
+	private VehicleEntry _entry;
+	private string _vehicleId;
+	private VehicleState _state;
 
     public void OpenPnlCafe()
 	{
@@ -59,124 +72,40 @@ public class Azsscript : MonoBehaviour {
 		pic.Play();
         insideAZS.SetActive(false);
     }
-
-	public void OutOfNeed()
-	{
-		door.Play();
-        anim.SetTrigger("outOfNeed");
-        Zanaves.SetActive(true);
-        StartCoroutine(TimeOutOfNeed());
-    }
-
-    IEnumerator TimeOutOfNeed()
+    
+    void OnEnable()
     {
-        yield return new WaitForSeconds(15f);
+	    Debug.Log("Объект активирован!");
+	    
+	    _vehicleDatabase = VehicleDatabaseHolder.Instance.vehicleDatabase;
+	    if (_vehicleDatabase == null)
+	    {
+		    Debug.LogError("VehicleDatabase не найден в AzsScript!");
+		    return;
+	    }
 
-        door.Play();
-        anim.SetTrigger("outOfNeed");        
-        Zanaves.SetActive(false);
+	    _entry = _vehicleDatabase.vehicles.Find(v => v.carNumber == Main.CarNumber);
+	    if (_entry == null || _entry.data == null)
+	    {
+		    Debug.LogError("Машина не найдена в базе данных!");
+		    return;
+	    }
+
+	    _vehicleId = _entry.data.id;
+	    Debug.Log($"_vehicleId: {_vehicleId}");
+
+	    var loadedState = VehicleSaveSystem.LoadVehicleState(_vehicleId);
+	    _vehicle = new VehicleRuntime(_entry.data, loadedState);
+
+	    // Применяем характеристики установленных запчастей
+	    _vehicle.ApplyInstalledParts();
     }
 
-    public void SetNewParams () {
-		switch (Main.CarNumber) {
-		case 1:
-		case 8:
-		case 9:
-		case 10:
-        case 54:
-                Main.FuelIzh2715 = fuel;
-			break;
-		case 2:
-		case 11:
-		case 12:
-		case 13:
-            case 55:
-                Main.FuelUaz = fuel;
-			break;
-		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                Main.FuelUazkomandos = fuel;
-			break;
-		case 4:
-		case 14:
-		case 15:
-		case 16:
-            case 56:
-                Main.FuelGazel3302 = fuel;
-			break;
-		case 5:
-		case 17:
-		case 18:
-			Main.FuelGaz53 = fuel;
-			break;
-		case 6:
-		case 19:
-		case 20:
-			Main.FuelZil130 = fuel;
-			break;
-		case 7:
-		case 21:
-		case 22:
-			Main.FuelZil130b1 = fuel;
-			break;
-		case 23:
-		case 24:
-		case 25:
-		case 26:
-		case 27:
-			Main.FuelVIS500 = fuel;
-			break;
-		case 28:
-		case 29:
-		case 30:
-		case 31:
-		case 32:
-			Main.FuelVIS516 = fuel;
-			break;
-		case 33:
-		case 34:
-		case 35:
-		case 36:
-		case 37:
-		case 38:
-			Main.FuelVIS504 = fuel;
-			break;
-		case 39:
-		case 40:
-		case 41:
-		case 42:
-			Main.FuelVIS515 = fuel;
-			break;
-		case 43:
-			Main.Fuelclimber452 = fuel;
-			break;
-		case 44:
-			Main.FuelHarker322 = fuel;
-			break;
-		case 45:
-			Main.Fuelzac3201 = fuel;
-			break;
-		case 46:
-			Main.FuelKzac685 = fuel;
-			break;
-		case 47:
-			Main.Fuelzac3205 = fuel;
-			break;
-		case 48:
-			Main.Fuelliaz = fuel;
-			break;
-		case 49:
-			Main.Fuelikarus = fuel;
-			break;
-		case 57:
-			Main.FuelAMOF15 = fuel;
-			break;
-		}
-	}
-
+    public void SetNewParams ()
+    {
+	    _state.fuel = fuel;
+	    SaveCurrentVehicle();
+    }
 
 	public void Buytoplivo () {
 		targetfuel = maxfuel - fuel;
@@ -184,745 +113,101 @@ public class Azsscript : MonoBehaviour {
 	}
 	public void CloseNotMoney() { NotMoney.SetActive(false); }
 
-	void Update () {
-		switch (Main.CarNumber) {
-		case 0:
-			M.SetActive (false);
-			B.SetActive (false);
-			G.SetActive (false);
-			D.SetActive (false);
-			break;
-		case 1:
-		case 8:
-		case 9:
-		case 10:
-            case 54:
-                fuel = Main.FuelIzh2715;
-			maxfuel = Dvigateli.MaxfuelIzh;
-			toplivo = Dvigateli.ToplivoIzh;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 2:
-		case 11:
-		case 12:
-		case 13:
-            case 55:
-                fuel = Main.FuelUaz;
-			maxfuel = Dvigateli.MaxfuelUaz;
-			toplivo = Dvigateli.ToplivoUaz;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 3:
-            case 50:
-            case 51:
-            case 52:
-            case 53:
-                fuel = Main.FuelUazkomandos;
-			maxfuel = Dvigateli.MaxfuelUazcomandos;
-			toplivo = Dvigateli.ToplivoUazcomandos;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 4:
-		case 14:
-		case 15:
-		case 16:
-            case 56:
-                fuel = Main.FuelGazel3302;
-			maxfuel = Dvigateli.MaxfuelGazel;
-			toplivo = Dvigateli.ToplivoGazel;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 5:
-		case 17:
-		case 18:
-			fuel = Main.FuelGaz53;
-			maxfuel = Dvigateli.MaxfuelGaz53;
-			toplivo = Dvigateli.ToplivoGaz53;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 6:
-		case 19:
-		case 20:
-			fuel = Main.FuelZil130;
-			maxfuel = Dvigateli.MaxfuelZil;
-			toplivo = Dvigateli.ToplivoZil;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 7:
-		case 21:
-		case 22:
-			fuel = Main.FuelZil130b1;
-			maxfuel = Dvigateli.MaxfuelZilb1;
-			toplivo = Dvigateli.ToplivoZilb1;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 23: //VIS 500 
-		case 24:
-		case 25:
-		case 26:
-		case 27:
-			fuel = Main.FuelVIS500;
-			maxfuel = Dvigateli.MaxfuelVIS500;
-			toplivo = Dvigateli.ToplivoVIS500;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 28: //VIS516
-		case 29:
-		case 30:
-		case 31:
-		case 32:
-			fuel = Main.FuelVIS516;
-			maxfuel = Dvigateli.MaxfuelVIS516;
-			toplivo = Dvigateli.ToplivoVIS516;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 33: //VIS504
-		case 34:
-		case 35:
-		case 36:
-		case 37:
-		case 38:
-			fuel = Main.FuelVIS504;
-			maxfuel = Dvigateli.MaxfuelVIS504;
-			toplivo = Dvigateli.ToplivoVIS504;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 39: //VIS515
-		case 40:
-		case 41:
-		case 42:
-			fuel = Main.FuelVIS515;
-			maxfuel = Dvigateli.MaxfuelVIS515;
-			toplivo = Dvigateli.ToplivoVIS515;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 43:
-			fuel = Main.Fuelclimber452;
-			maxfuel = Dvigateli.Maxfuelclimber452;
-			toplivo = Dvigateli.Toplivoclimber452;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 44:
-			fuel = Main.FuelHarker322;
-			maxfuel = Dvigateli.MaxfuelHarker322;
-			toplivo = Dvigateli.ToplivoHarker322;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 45: 
-			fuel = Main.Fuelzac3201;
-			maxfuel = Dvigateli.Maxfuelzac3201;
-			toplivo = Dvigateli.Toplivozac3201;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 46:
-			fuel = Main.FuelKzac685;
-			maxfuel = Dvigateli.MaxfuelKzac685;
-			toplivo = Dvigateli.ToplivoKzac685;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 47:
-			fuel = Main.Fuelzac3205;
-			maxfuel = Dvigateli.Maxfuelzac3205;
-			toplivo = Dvigateli.Toplivozac3205;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 48:
-			fuel = Main.Fuelliaz;
-			maxfuel = Dvigateli.Maxfuelliaz;
-			toplivo = Dvigateli.Toplivoliaz;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 49:
-			fuel = Main.Fuelikarus;
-			maxfuel = Dvigateli.Maxfuelikarus;
-			toplivo = Dvigateli.Toplivoikarus;
-			switch (toplivo) {
-			case "M":
-				price = Dvigateli.PricetoplivoM;
-				M.SetActive (true);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "B":
-				price = Dvigateli.PricetoplivoB;
-				M.SetActive (false);
-				B.SetActive (true);
-				G.SetActive (false);
-				D.SetActive (false);
-				break;
-			case "G":
-				price = Dvigateli.PricetoplivoG;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (true);
-				D.SetActive (false);
-				break;
-			case "D":
-				price = Dvigateli.PricetoplivoD;
-				M.SetActive (false);
-				B.SetActive (false);
-				G.SetActive (false);
-				D.SetActive (true);
-				break;
-			}
-			break;
-		case 57:
-			    fuel = Main.FuelAMOF15;
-				maxfuel = Dvigateli.MaxfuelAMOF15;
-				toplivo = Dvigateli.ToplivoAMOF15;
-				switch (toplivo)
-				{
-					case "M":
-						price = Dvigateli.PricetoplivoM;
-						M.SetActive(true);
-						B.SetActive(false);
-						G.SetActive(false);
-						D.SetActive(false);
-						break;
-					case "B":
-						price = Dvigateli.PricetoplivoB;
-						M.SetActive(false);
-						B.SetActive(true);
-						G.SetActive(false);
-						D.SetActive(false);
-						break;
-					case "G":
-						price = Dvigateli.PricetoplivoG;
-						M.SetActive(false);
-						B.SetActive(false);
-						G.SetActive(true);
-						D.SetActive(false);
-						break;
-					case "D":
-						price = Dvigateli.PricetoplivoD;
-						M.SetActive(false);
-						B.SetActive(false);
-						G.SetActive(false);
-						D.SetActive(true);
-						break;
-				}
-				break;
-		}
-		if (pokupaem) {
-			if (targetfuel > 0) {
-				if(Main.Money >= (int)price) { 
+	void Update()
+	{
+		if (_vehicle == null) return;
+
+		UpdateFuelInfo();
+		HandleFuelPurchase();
+		UpdateFuelUI();
+		UpdateUIText();
+	}
+	
+	void UpdateFuelInfo()
+	{
+		fuel = _vehicle.state.fuel;
+		maxfuel = _vehicle.state.maxFuel;
+		fuelType = _vehicle.state.fuelType;
+
+		price = fuelType switch
+		{
+			FuelType.Diesel => pricetoplivoD,
+			FuelType.Gas => pricetoplivoG,
+			FuelType.Gasoline => pricetoplivoB,
+			FuelType.Methane => pricetoplivoM,
+			_ => 0
+		};
+
+		SetFuelTypeUI(fuelType);
+	}
+	
+	void SetFuelTypeUI(FuelType type)
+	{
+		M.SetActive(type == FuelType.Methane);
+		B.SetActive(type == FuelType.Gasoline);
+		G.SetActive(type == FuelType.Gas);
+		D.SetActive(type == FuelType.Diesel);
+	}
+	
+	void HandleFuelPurchase()
+	{
+		if (!pokupaem) return;
+
+		if (targetfuel > 0)
+		{
+			if (Main.Money >= (int)price)
+			{
 				targetfuel--;
 				fuel++;
 				litri++;
 				dengi += (int)price;
 				Main.Money -= (int)price;
 				azsSound.SetActive(true);
-				}
-				else {
-					pokupaem = false;
-					azsSound.SetActive(false);
-					NotMoney.SetActive(true);
-				}
-			} else {
+			}
+			else
+			{
 				pokupaem = false;
 				azsSound.SetActive(false);
-
+				NotMoney.SetActive(true);
 			}
 		}
-		fuelstrelka.transform.rotation = Quaternion.Lerp (transform.rotation, Quaternion.Euler (0, 0, (fuel/maxfuel * (-102))), 5);
-		SetNewParams ();
-		litritext.text = litri.ToString () + " L";
-		dengitext.text = dengi.ToString () + " R";
+		else
+		{
+			pokupaem = false;
+			azsSound.SetActive(false);
 		}
+
+		_vehicle.state.fuel = fuel; // Обновляем состояние
+	}
+	
+	void UpdateFuelUI()
+	{
+		fuelstrelka.transform.rotation = Quaternion.Lerp(
+			transform.rotation,
+			Quaternion.Euler(0, 0, (fuel / maxfuel * -102)),
+			5
+		);
+	}
+	
+	void UpdateUIText()
+	{
+		litritext.text = $"{litri} L";
+		dengitext.text = $"{dengi} R";
+	}
+	
+	void SaveCurrentVehicle()
+	{
+		if (_vehicle == null)
+		{
+			Debug.LogWarning("VehicleRuntime не инициализирован, сохранение невозможно.");
+			return;
+		}
+
+		VehicleState saveData = _vehicle.ToSaveData();
+		VehicleSaveSystem.SaveVehicleState(saveData);
+
+		Debug.Log("Состояние машины сохранено.");
+	}
 
 	public void CloseTerminal () 
 	{
@@ -931,8 +216,7 @@ public class Azsscript : MonoBehaviour {
 		dengi = 0;
 		insideAZS.SetActive (true);
 	}
-
-
+	
 }
 
 
