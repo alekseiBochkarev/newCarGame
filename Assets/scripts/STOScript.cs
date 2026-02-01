@@ -347,6 +347,7 @@ public class StoScript : MonoBehaviour
     void UpdateAntiradarUI()
     {
         bool hasAntiradar = Dvigateli.Antiradar >= 1;
+        Debug.Log($"hasAntiradar {hasAntiradar}");
         bBuyAntiradar.SetActive(!hasAntiradar);
         bBoughtAntiradar.SetActive(hasAntiradar);
     }
@@ -396,6 +397,18 @@ public class StoScript : MonoBehaviour
             brakes.currentDurability = kolodkiMax;
             _vehicle.state.brakeForce = _vehicle.state.maxBrakeForce;
             Updater ();
+        }
+        else {
+            notMoney.SetActive(true);
+            Updater();
+        }
+    }
+    
+    //купить антирадар
+    public void BuyAntiradar () {
+        if(Main.Money >= 50000) { 
+            Main.Money -= 50000;
+            Dvigateli.Antiradar = 1;
         }
         else {
             notMoney.SetActive(true);
