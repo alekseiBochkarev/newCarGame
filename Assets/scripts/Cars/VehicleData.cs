@@ -24,6 +24,7 @@ namespace Cars
         public float deacceleration;
         public FuelType defaultFuelType;
 
-        // Можно добавить список совместимых запчастей, если нужно
+        // список дефолтных запчастей
+        public List<PartData> defaultParts;
     }
 }

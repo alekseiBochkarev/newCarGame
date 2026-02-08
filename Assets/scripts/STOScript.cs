@@ -50,19 +50,55 @@ public class StoScript : MonoBehaviour
     [SerializeField] private GameObject notMoney;
 
     private VehicleRuntime _vehicle;
+    private VehicleState _state;
+    private VehicleEntry _entry;
 
     void OnEnable()
     {
         var db = VehicleDatabaseHolder.Instance.vehicleDatabase;
-        var entry = db.vehicles.Find(v => v.carNumber == Main.CarNumber);
-        var state = VehicleSaveSystem.LoadVehicleState(entry.data.id);
-        _vehicle = new VehicleRuntime(entry.data, state);
+        _entry = db.vehicles.Find(v => v.carNumber == Main.CarNumber);
+        _state = VehicleSaveSystem.LoadVehicleState(_entry.data.id);
+        _vehicle = new VehicleRuntime(_entry.data, _state);
         _vehicle.ApplyInstalledParts();
 
         engineButton.onClick.AddListener(ShowEngineOptions);
         brakeButton.onClick.AddListener(ShowBrakeOptions);
         fuelTankButton.onClick.AddListener(ShowFuelTankOptions);
         Updater();
+        
+        // Выводим отладочную информацию
+        LogVehicleState(_state, _vehicle.vehicleData);
+    }
+    
+    private void LogVehicleState(VehicleState state, VehicleData data)
+    {
+        var debugPanel = FindObjectOfType<DebugPanel>();
+        if (debugPanel == null || state == null || data == null) return;
+
+        string log = $"[Vehicle Debug Info]\n" +
+                     $"ID: {state.id} ({data.displayName})\n" +
+                     $"Fuel: {state.fuel}/{state.maxFuel} fuelType {state.fuelType} (Default: {data.defaultFuelType})\n" +
+                     $"Damage: {state.damage}/{state.maxDamage}\n" +
+                     $"Acceleration: {state.acceleration}/{state.maxAcceleration}\n" +
+                     $"Brake Force: {state.brakeForce}/{state.maxBrakeForce}\n" +
+                     $"Motor Resource: {state.motorResCurr}/{state.motorResMax}\n" +
+                     $"Pads Resource: {state.padsResCurr}/{state.padsResMax}\n" +
+                     $"Carrying Capacity: {state.carryingCapacity}\n" +
+                     $"Max Speed: {state.maxSpeed}, Max Back Speed: {data.maxBackSpeed}\n" +
+                     $"Deacceleration: {data.deacceleration}\n" +
+                     $"Kilometers: {state.kilometers}\n" +
+                     $"XP: {state.xp}\n" +
+                     $"Installed Parts: {state.installedParts?.Count ?? 0}";
+
+        debugPanel.Log(log);
+        
+        if (state.installedParts != null)
+        {
+            foreach (var part in state.installedParts)
+            {
+                debugPanel.Log($"Installed Part: {part.partId}, Durability: {part.currentDurability}");
+            }
+        }
     }
     
     void LoadVehicleRuntime()
@@ -320,6 +356,7 @@ public class StoScript : MonoBehaviour
     
     void Updater()
     {
+        _state = VehicleSaveSystem.LoadVehicleState(_entry.data.id);
         LoadVehicleRuntime();
         UpdateAntiradarUI();
         UpdateResourceTexts();

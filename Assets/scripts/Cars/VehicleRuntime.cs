@@ -64,6 +64,13 @@ namespace Cars
                     currentDurability = GetMaxDurability(part)
                 });
             }
+            else
+            {
+                installedParts.Add(new InstalledPartInstance
+                {
+                    partData = part,
+                });
+            }
         }
 
         private float GetMaxDurability(PartData part)
@@ -73,12 +80,40 @@ namespace Cars
 
         public void ApplyInstalledParts()
         {
+            var appliedTypes = new HashSet<System.Type>();
+            bool addedDefaults = false;
+            
             foreach (var part in installedParts)
             {
                 if (part.partData is IAppliablePart appliable)
                 {
                     appliable.ApplyTo(state);
+                    appliedTypes.Add(part.partData.GetType());
                 }
+            }
+            
+            // Применяем дефолтные, если каких-то типов не хватает
+            foreach (var defaultPart in vehicleData.defaultParts)
+            {
+                var type = defaultPart.GetType();
+                //DebugPanel.Instance?.Log($"[DefaultCheck] Checking {type.Name}");
+                if (!appliedTypes.Contains(type) && defaultPart is IAppliablePart appliable)
+                {
+                    //DebugPanel.Instance?.Log($"[DefaultInstall] Installing {type.Name}");
+                    InstallPart(defaultPart);
+                    appliedTypes.Add(type);
+                    addedDefaults = true;
+                }
+                else
+                {
+                    //DebugPanel.Instance?.Log($"[DefaultSkip] Already applied: {type.Name}");
+                }
+            }
+            
+            if (addedDefaults)
+            {
+                ToSaveData();
+                VehicleSaveSystem.SaveVehicleState(state);
             }
         }
 

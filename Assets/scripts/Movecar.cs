@@ -89,11 +89,42 @@ public class Movecar : MonoBehaviour {
             _prefcarclon = Instantiate(data.vehiclePrefab, startpos, Quaternion.identity);
 			target = _prefcarclon.transform;
 
-			// Можно передать VehicleRuntime в другие компоненты, если нужно
+			LogVehicleState(savedState, data);
 		}
 		else
 		{
 			Debug.LogError("Машина с номером " + carNumber + " не найдена в базе данных!");
+		}
+	}
+	
+	private void LogVehicleState(VehicleState state, VehicleData data)
+	{
+		//var debugPanel = FindObjectOfType<DebugPanel>();
+		//if (debugPanel == null || state == null || data == null) return;
+
+		string log = $"[Vehicle Debug Info]\n" +
+		             $"ID: {state.id} ({data.displayName})\n" +
+		             $"Fuel: {state.fuel}/{state.maxFuel} fuelType {state.fuelType} (Default: {data.defaultFuelType})\n" +
+		             $"Damage: {state.damage}/{state.maxDamage}\n" +
+		             $"Acceleration: {state.acceleration}/{state.maxAcceleration}\n" +
+		             $"Brake Force: {state.brakeForce}/{state.maxBrakeForce}\n" +
+		             $"Motor Resource: {state.motorResCurr}/{state.motorResMax}\n" +
+		             $"Pads Resource: {state.padsResCurr}/{state.padsResMax}\n" +
+		             $"Carrying Capacity: {state.carryingCapacity}\n" +
+		             $"Max Speed: {state.maxSpeed}, Max Back Speed: {data.maxBackSpeed}\n" +
+		             $"Deacceleration: {data.deacceleration}\n" +
+		             $"Kilometers: {state.kilometers}\n" +
+		             $"XP: {state.xp}\n" +
+		             $"Installed Parts: {state.installedParts?.Count ?? 0}";
+
+		DebugPanel.Instance?.Log(log);
+        
+		if (state.installedParts != null)
+		{
+			foreach (var part in state.installedParts)
+			{
+				DebugPanel.Instance?.Log($"Installed Part: {part.partId}, Durability: {part.currentDurability}");
+			}
 		}
 	}
 

@@ -7,6 +7,8 @@ namespace Cars
     public class FuelTankData : PartData, IAppliablePart
     {
         public float maxFuel;
+        
+        public override bool HasDurability => false;
 
         public void ApplyTo(VehicleState vehicle)
         {

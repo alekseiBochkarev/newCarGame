@@ -22,6 +22,8 @@ namespace Cars
             vehicle.fuelType = fuelType;
             vehicle.maxSpeed = maxSpeed;
             vehicle.acceleration = acceleration;
+            vehicle.maxAcceleration = acceleration;
+            vehicle.motorResMax = motorResMax;
         }
     }
 }
