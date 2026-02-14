@@ -23,6 +23,7 @@ namespace Cars
         public float maxBackSpeed;
         public float deacceleration;
         public FuelType defaultFuelType;
+        public float masscar;
 
         // список дефолтных запчастей
         public List<PartData> defaultParts;
