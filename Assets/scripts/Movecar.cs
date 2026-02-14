@@ -389,18 +389,19 @@ public class Movecar : MonoBehaviour {
 			return Mathf.Clamp(wheelSpeed - undeceleration, 0, maxBackSpeed);
 	}
 
-	float ApplyNoFuelDeceleration(float speed, float angleFactor)
+	float ApplyNoFuelDeceleration(float wheelSpeed, float angleFactor)
 	{
 		float dec = _vehicle.vehicleData.deacceleration;
 		float maxSpeed = _vehicle.state.maxSpeed;
 		float maxBackSpeed = _vehicle.vehicleData.maxBackSpeed;
 
 		float deceleration = (dec - 2.5f * angleFactor) * Time.deltaTime;
+		float undeceleration = (-dec - 2.5f * angleFactor) * Time.deltaTime;
 
-		if (speed < 0)
-			return Mathf.Clamp(speed - deceleration, maxSpeed + angleFactor * 2f, 0);
-		else if (speed > 0)
-			return Mathf.Clamp(speed - deceleration, 0, maxBackSpeed);
+		if (wheelSpeed < 0)
+			return Mathf.Clamp(wheelSpeed - deceleration, maxSpeed + angleFactor * 2f, 0);
+		else if (wheelSpeed > 0)
+			return Mathf.Clamp(wheelSpeed - undeceleration, 0, maxBackSpeed);
 		return 0f;
 	}
 	
