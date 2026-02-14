@@ -24,6 +24,7 @@ namespace Cars
         public float kilometers;
         public float xp;
         public FuelType fuelType;
+        public float masscar;
 
         public List<SavedPartData> installedParts;
     }

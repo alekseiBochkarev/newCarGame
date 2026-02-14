@@ -49,6 +49,7 @@ public class Movecar : MonoBehaviour {
 
 	public bool accelclickedIs = false;
 	public bool brakeclickedIs = false;
+	[SerializeField] private float currentSpeed = 0f;
 
 	//инфо картинки
 	public GameObject OIL;
@@ -58,7 +59,7 @@ public class Movecar : MonoBehaviour {
     public GameObject ZazhiganieVikl;
     public GameObject BlockGazImage;
 	public GameObject OnZag;
-	public int indicator;
+	public bool indicator;
   //  public GameObject RadarSignal;
 	
 	private VehicleDatabase _vehicleDatabase;
@@ -89,25 +90,57 @@ public class Movecar : MonoBehaviour {
             _prefcarclon = Instantiate(data.vehiclePrefab, startpos, Quaternion.identity);
 			target = _prefcarclon.transform;
 
-			// Можно передать VehicleRuntime в другие компоненты, если нужно
+				//LogVehicleState(savedState, data);
 		}
 		else
 		{
 			Debug.LogError("Машина с номером " + carNumber + " не найдена в базе данных!");
 		}
 	}
+	
+	private void LogVehicleState(VehicleState state, VehicleData data)
+	{
+		//var debugPanel = FindObjectOfType<DebugPanel>();
+		//if (debugPanel == null || state == null || data == null) return;
+
+		string log = $"[Vehicle Debug Info]\n" +
+		             $"ID: {state.id} ({data.displayName})\n" +
+		             $"Fuel: {state.fuel}/{state.maxFuel} fuelType {state.fuelType} (Default: {data.defaultFuelType})\n" +
+		             $"Damage: {state.damage}/{state.maxDamage}\n" +
+		             $"Acceleration: {state.acceleration}/{state.maxAcceleration}\n" +
+		             $"Brake Force: {state.brakeForce}/{state.maxBrakeForce}\n" +
+		             $"Motor Resource: {state.motorResCurr}/{state.motorResMax}\n" +
+		             $"Pads Resource: {state.padsResCurr}/{state.padsResMax}\n" +
+		             $"Carrying Capacity: {state.carryingCapacity}\n" +
+		             $"Max Speed: {state.maxSpeed}, Max Back Speed: {data.maxBackSpeed}\n" +
+		             $"Deacceleration: {data.deacceleration}\n" +
+		             $"Kilometers: {state.kilometers}\n" +
+		             $"XP: {state.xp}\n" +
+		             $"Installed Parts: {state.installedParts?.Count ?? 0}";
+
+		DebugPanel.Instance?.Log(log);
+        
+		if (state.installedParts != null)
+		{
+			foreach (var part in state.installedParts)
+			{
+				DebugPanel.Instance?.Log($"Installed Part: {part.partId}, Durability: {part.currentDurability}");
+			}
+		}
+	}
 
 	void Start () {
 		contrGruz = Main.contrGruz;
-        indicator = 0;        
+        indicator = false;        
 		wheelJoints = _prefcarclon.GetComponents<WheelJoint2D> ();
-		backWheel = wheelJoints [1].motor;
-		frontWheel = wheelJoints [0].motor;
+		backWheel = wheelJoints[1].motor;
+		frontWheel = wheelJoints[0].motor;
 		curpos = startpos;
 		carSound = _prefcarclon.GetComponents<AudioSource> ();
         carSound[0].Pause();
-        carSound[1].Pause();       
-    }
+        carSound[1].Pause();
+        masscar = _vehicle.vehicleData.masscar;
+	}
 
 	public void Acceler () {
 		accelclickedIs = true;
@@ -150,6 +183,7 @@ public class Movecar : MonoBehaviour {
 		UpdateUI();
 		UpdateCamera();
 		UpdateMovement();
+		
 		UpdateSound();
 		CheckWarnings();
 
@@ -172,8 +206,8 @@ public class Movecar : MonoBehaviour {
 		{
 			_vehicle.state.kilometers += distance;
 			XP += distance;
-
-			if (_vehicle.state.fuel > 0 && indicator == 1)
+		// вот он откуда баг с зажиганием 
+			if (_vehicle.state.fuel > 0 && indicator)
 			{
 				_vehicle.state.fuel -= distance / 100f * _vehicle.state.damage;
 			}
@@ -232,6 +266,8 @@ public class Movecar : MonoBehaviour {
 	{
 		kmtext.text = kiloint.ToString();
 		fuelstrelka.transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0, 0, (_vehicle.state.fuel / _vehicle.state.maxFuel * -96)), 7);
+		strelka.transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0, 0, (speed / -0.44f)), 5);
+
 		moneytext.text = Main.Money.ToString();
 	}
 	
@@ -270,104 +306,103 @@ public class Movecar : MonoBehaviour {
 	
 	void UpdateMovement()
 	{
-	    float acc = _vehicle.state.acceleration;
-	    float dec = _vehicle.vehicleData.deacceleration; // можно хранить в VehicleData
-	    float maxSpeed = _vehicle.state.maxSpeed;
-	    float maxBackSpeed = _vehicle.vehicleData.maxBackSpeed;
-	    float brakeForce = _vehicle.state.brakeForce;
+		float angleFactor = ComputeAngleFactor();
+		currentSpeed = backWheel.motorSpeed;
+		if (backWheel.motorSpeed < 0) {
+			speed = -backWheel.motorSpeed / 20f;
+		} else {
+			speed = backWheel.motorSpeed / 20f;
+		}
+		
+		float targetSpeed = currentSpeed;
 
-	    float angleFactor = gravity * Mathf.PI * (angleCar / 180) * 80;
+		if (brakeclickedIs)
+		{
+			targetSpeed = ApplyBraking(currentSpeed);
+		}
+		else if (_vehicle.state.fuel > 0)
+		{
+			if (accelclickedIs)
+			{
+				if (indicator)
+				{
+					targetSpeed = ApplyAcceleration(currentSpeed, angleFactor);
+				}
+			}
+			else
+			{
+				targetSpeed = ApplyCoasting(currentSpeed, angleFactor);
+			}
+		}
+		else
+		{
+			targetSpeed = ApplyNoFuelDeceleration(currentSpeed, angleFactor);
+		}
 
-	    if (!brakeclickedIs)
-	    {
-	        if (_vehicle.state.fuel > 0)
-	        {
-	            if (accelclickedIs)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed - (acc - angleFactor) * Time.deltaTime,
-	                    maxSpeed + angleFactor * 2,
-	                    maxBackSpeed
-	                );
-	            }
-	            else if (backWheel.motorSpeed < 0)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed - (dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    maxSpeed + angleFactor * 2,
-	                    0
-	                );
-	            }
-	            else if (backWheel.motorSpeed > 0)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed + (-dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    0,
-	                    maxBackSpeed
-	                );
-	            }
-	            else if (angleCar < 0)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed - (dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    maxSpeed + angleFactor * 2,
-	                    0
-	                );
-	            }
-	            else
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed + (-dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    0,
-	                    maxBackSpeed
-	                );
-	            }
-	        }
-	        else
-	        {
-	            // без топлива — просто замедляемся
-	            if (backWheel.motorSpeed < 0)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed - (dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    maxSpeed + angleFactor * 2,
-	                    0
-	                );
-	            }
-	            else if (backWheel.motorSpeed > 0)
-	            {
-	                backWheel.motorSpeed = Mathf.Clamp(
-	                    backWheel.motorSpeed + (-dec - 2.5f * angleFactor) * Time.deltaTime,
-	                    0,
-	                    maxBackSpeed
-	                );
-	            }
-	        }
-	    }
-	    else
-	    {
-	        // торможение
-	        if (backWheel.motorSpeed > 0)
-	        {
-	            backWheel.motorSpeed = Mathf.Clamp(
-	                backWheel.motorSpeed - brakeForce * Time.deltaTime,
-	                0,
-	                maxBackSpeed
-	            );
-	        }
-	        else if (backWheel.motorSpeed < 0)
-	        {
-	            backWheel.motorSpeed = Mathf.Clamp(
-	                backWheel.motorSpeed + brakeForce * Time.deltaTime,
-	                maxSpeed,
-	                0
-	            );
-	        }
-	    }
+		backWheel.motorSpeed = targetSpeed;
 
-	    // передаём моторы в колёса
-	    wheelJoints[1].motor = backWheel;
-	    wheelJoints[0].motor = frontWheel;
+		wheelJoints[1].motor = backWheel;
+		wheelJoints[0].motor = frontWheel;
+	}
+	
+	float ComputeAngleFactor()
+	{
+		return gravity * Mathf.PI * (angleCar / 180f) * 80f;
+	}
+
+	float ApplyBraking(float wheelSpeed)
+	{
+		float brakeForce = _vehicle.state.brakeForce;
+		if (wheelSpeed > 0)
+			return Mathf.Clamp(wheelSpeed - brakeForce * Time.deltaTime, 0, _vehicle.vehicleData.maxBackSpeed);
+		else if (wheelSpeed < 0)
+			return Mathf.Clamp(wheelSpeed + brakeForce * Time.deltaTime, _vehicle.state.maxSpeed, 0);
+		return 0f;
+	}
+
+	float ApplyAcceleration(float wheelSpeed, float angleFactor)
+	{
+		float acc = _vehicle.state.acceleration;
+		float maxSpeed = _vehicle.state.maxSpeed;
+		float maxBackSpeed = _vehicle.vehicleData.maxBackSpeed;
+
+		float newSpeed = wheelSpeed - (acc - angleFactor) * Time.deltaTime;
+		return Mathf.Clamp(newSpeed, maxSpeed + angleFactor * 2f, maxBackSpeed);
+	}
+
+	float ApplyCoasting(float wheelSpeed, float angleFactor)
+	{
+		float dec = _vehicle.vehicleData.deacceleration;
+		float maxSpeed = _vehicle.state.maxSpeed;
+		float maxBackSpeed = _vehicle.vehicleData.maxBackSpeed;
+
+		float deceleration = (dec - 2.5f * angleFactor) * Time.deltaTime;
+		float undeceleration = (-dec - 2.5f * angleFactor) * Time.deltaTime;
+
+		if (wheelSpeed < 0)
+			return Mathf.Clamp(wheelSpeed - deceleration, maxSpeed + angleFactor * 2f, 0);
+		else if (wheelSpeed > 0)
+			return Mathf.Clamp(wheelSpeed - undeceleration, 0, maxBackSpeed);
+		else if (angleCar < 0)
+			return Mathf.Clamp(wheelSpeed - deceleration, maxSpeed + angleFactor * 2f, 0);
+		else
+			return Mathf.Clamp(wheelSpeed - undeceleration, 0, maxBackSpeed);
+	}
+
+	float ApplyNoFuelDeceleration(float wheelSpeed, float angleFactor)
+	{
+		float dec = _vehicle.vehicleData.deacceleration;
+		float maxSpeed = _vehicle.state.maxSpeed;
+		float maxBackSpeed = _vehicle.vehicleData.maxBackSpeed;
+
+		float deceleration = (dec - 2.5f * angleFactor) * Time.deltaTime;
+		float undeceleration = (-dec - 2.5f * angleFactor) * Time.deltaTime;
+
+		if (wheelSpeed < 0)
+			return Mathf.Clamp(wheelSpeed - deceleration, maxSpeed + angleFactor * 2f, 0);
+		else if (wheelSpeed > 0)
+			return Mathf.Clamp(wheelSpeed - undeceleration, 0, maxBackSpeed);
+		return 0f;
 	}
 	
 	void UpdateSound()
@@ -411,7 +446,7 @@ public class Movecar : MonoBehaviour {
 
     public void OnZazhiganie ()
     {
-		indicator = 1;
+		indicator = true;
 		carSound[2].Play();
         Zazhiganie.SetActive(true);
         ZazhiganieVikl.SetActive(false);
@@ -423,7 +458,7 @@ public class Movecar : MonoBehaviour {
 
     public void OffZazhiganie ()
     {
-		indicator = 0;
+		indicator = false;
 		Zazhiganie.SetActive(false);
         ZazhiganieVikl.SetActive(true);
         carSound[2].Play();
