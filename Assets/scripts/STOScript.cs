@@ -67,7 +67,7 @@ public class StoScript : MonoBehaviour
         Updater();
         
         // Выводим отладочную информацию
-        LogVehicleState(_state, _vehicle.vehicleData);
+        //LogVehicleState(_state, _vehicle.vehicleData);
     }
     
     private void LogVehicleState(VehicleState state, VehicleData data)

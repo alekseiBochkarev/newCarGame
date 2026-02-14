@@ -90,7 +90,7 @@ public class Movecar : MonoBehaviour {
             _prefcarclon = Instantiate(data.vehiclePrefab, startpos, Quaternion.identity);
 			target = _prefcarclon.transform;
 
-			LogVehicleState(savedState, data);
+				//LogVehicleState(savedState, data);
 		}
 		else
 		{
