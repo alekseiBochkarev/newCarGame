@@ -7,6 +7,7 @@ namespace Cars
         public static VehicleDatabaseHolder Instance;
 
         public VehicleDatabase vehicleDatabase;
+        public TrailerDatabase trailerDatabase;
         
         public SuspensionDatabase suspensionDatabase;
         public BrakePadDatabase brakePadDatabase;

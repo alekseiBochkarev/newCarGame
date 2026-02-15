@@ -24,7 +24,9 @@ namespace Cars
         public float deacceleration;
         public FuelType defaultFuelType;
         public float masscar;
-
+        
+        // Категория ТС
+        public VehicleCategory category;
         // список дефолтных запчастей
         public List<PartData> defaultParts;
     }
